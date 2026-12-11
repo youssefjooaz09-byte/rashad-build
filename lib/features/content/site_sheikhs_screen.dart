@@ -38,7 +38,7 @@ class _SiteSheikhsScreenState extends State<SiteSheikhsScreen> {
   @override
   void initState() {
     super.initState();
-    rootBundle.loadString('assets/data/sheikhs.json').then((raw) {
+    rootBundle.loadString('assets/data/sheikh_series.json').then((raw) {
       final m = jsonDecode(raw) as Map<String, dynamic>;
       if (!mounted) return;
       setState(() {

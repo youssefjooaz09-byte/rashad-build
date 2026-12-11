@@ -61,6 +61,7 @@ import 'package:basair/shell.dart';
 import 'package:basair/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:basair/data/site_daily.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _log = File('/tmp/audit/smoke.log');
@@ -158,6 +159,7 @@ void main() {
     await ContentRepo.i.load();
     await ExtraRepo.i.load();
     await SahabaData.load();
+    await SiteDaily.i.load();
     await QisasRepo.i.load();
     await RecitersRepo.i.load();
     await QuizBank.i.load();

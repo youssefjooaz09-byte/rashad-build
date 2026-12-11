@@ -99,6 +99,7 @@ flutter:
     - assets/data/nature.json
     - assets/data/scholars.json
     - assets/data/sheikhs.json
+    - assets/data/sheikh_series.json
     - assets/data/sheikh_videos.json
     - assets/data/ghaleez.json
     - assets/data/mosques.json

@@ -54,6 +54,7 @@ import 'package:basair/theme/maab_theme.dart';
 import 'package:basair/theme/palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:basair/data/site_daily.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<Widget> _app(Widget home, {required bool dark}) async {
@@ -272,6 +273,7 @@ void main() {
     await ContentRepo.i.load();
     await ExtraRepo.i.load();
     await SahabaData.load();
+    await SiteDaily.i.load();
   });
 
   for (final dark in <bool>[false, true]) {

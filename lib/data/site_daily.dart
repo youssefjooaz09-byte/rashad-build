@@ -54,12 +54,14 @@ class SiteDaily {
   /// (سورة، آية) زي ما الموقع بيختارها.
   ({int surah, int ayah}) ayahRef([DateTime? at]) {
     final now = at ?? DateTime.now();
+    if (_vr.isEmpty) return (surah: 1, ayah: 1);
     final r = _vr[_localMidnightDay(now) % _vr.length];
     return (surah: r[0], ayah: r[1]);
   }
 
   ({int n, String text}) hadithOfDay([DateTime? at]) {
     final now = at ?? DateTime.now();
+    if (_nawawi.isEmpty) return (n: 1, text: '');
     return _nawawi[_utcDay(now) % _nawawi.length];
   }
 }

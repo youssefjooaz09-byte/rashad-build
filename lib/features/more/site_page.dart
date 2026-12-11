@@ -113,14 +113,18 @@ class SiteSecTitle extends StatelessWidget {
       padding: const EdgeInsets.only(top: 32, bottom: 12),
       child: Row(
         children: [
-          Text(
-            text,
-            style: TextStyle(
-              fontFamily: MaabFonts.scripture,
-              fontSize: 24,
-              height: 45.6 / 24,
-              fontWeight: FontWeight.w600,
-              color: p.goldInk,
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: MaabFonts.scripture,
+                fontSize: 24,
+                height: 45.6 / 24,
+                fontWeight: FontWeight.w600,
+                color: p.goldInk,
+              ),
             ),
           ),
           const SizedBox(width: 10),

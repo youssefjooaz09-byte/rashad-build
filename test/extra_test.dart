@@ -1,5 +1,6 @@
 import 'package:basair/data/extra_repo.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:basair/data/site_daily.dart';
 
 /// The extra sections ship as plain JSON converted from the site's own data
 /// files. These tests make sure the bundle carries real content, not empty
@@ -8,6 +9,7 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await ExtraRepo.i.load();
+    await SiteDaily.i.load();
   });
 
   test('سير العلماء are bundled with their source text', () {

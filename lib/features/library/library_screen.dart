@@ -18,7 +18,9 @@ import '../content/topics_screen.dart';
 import '../content/fiqh_screen.dart';
 import '../content/sirah_screen.dart';
 import '../content/new_muslim_screen.dart';
-import '../content/video_maker.dart';
+import '../more/site_radio_screen.dart';
+import '../content/site_sheikhs_screen.dart';
+import '../content/site_video_maker_screen.dart';
 import '../hadith/hadith_screen.dart';
 import '../hadith/tafsir_screen.dart';
 import '../media/majalis_screen.dart';
@@ -98,18 +100,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
       (icon: Icons.quiz_rounded, title: 'الاختبارات', subtitle: 'اختبر معلوماتك', open: () => const QuizScreen()),
       (icon: Icons.image_rounded, title: 'الصور والخلفيات', subtitle: 'خلفيات بترخيص حر', open: () => const GalleryScreen()),
       (icon: Icons.history_edu_rounded, title: 'سير العلماء', subtitle: 'مقتطفات من سير أعلام النبلاء', open: () => const ScholarsScreen()),
-      (icon: Icons.play_circle_fill_rounded, title: 'دروس الشيوخ', subtitle: 'دروس مسموعة', open: () => const LessonsScreen()),
+      (icon: Icons.play_circle_fill_rounded, title: 'دروس الشيوخ', subtitle: 'دروس مسموعة', open: () => const SiteSheikhsScreen()),
       (icon: Icons.photo_library_rounded, title: 'معرض صور المساجد', subtitle: 'صور بترخيص حر', open: () => const MosquesScreen()),
       (icon: Icons.mic_rounded, title: 'سجّل تلاوتك', subtitle: 'سجّل بصوتك بمؤثرات، كله على جهازك', open: () => const RecordScreen()),
       (icon: Icons.gavel_rounded, title: 'فقه العبادات', subtitle: 'طهارة وصلاة وصيام وزكاة وحج بمصادرها', open: () => const FiqhScreen(title: 'فقه العبادات', needles: ['الطهارة', 'الصلاة', 'الصوم', 'الزكاة', 'الحج والعمرة', 'العبادات'])),
-      (icon: Icons.movie_creation_rounded, title: 'صانع الفيديو', subtitle: 'آية على خلفية رشاد في فيديو رأسي', open: () => const VideoMakerScreen()),
+      (icon: Icons.movie_creation_rounded, title: 'صانع الفيديو', subtitle: 'آية على خلفية رشاد في فيديو رأسي', open: () => const SiteVideoMakerScreen()),
       (icon: Icons.psychology_rounded, title: 'تسميع الحفظ', subtitle: 'سمّع من حفظك والتطبيق يقارن', open: () => const TasmeeScreen()),
       (icon: Icons.flag_rounded, title: 'رحلة ختم القرآن', subtitle: 'خطة يومية حتى الختم', open: () => const KhatmScreen()),
       (icon: Icons.checklist_rounded, title: 'ورد يومي', subtitle: 'وردك الثابت كل يوم', open: () => const WirdScreen()),
       (icon: Icons.style_rounded, title: 'بطاقات يومية', subtitle: 'آية وحديث اليوم للمشاركة', open: () => const CardsScreen()),
       (icon: Icons.edit_note_rounded, title: 'مفكرتي', subtitle: 'ملاحظاتك على جهازك', open: () => const JournalScreen()),
       (icon: Icons.bookmark_rounded, title: 'رفّ كتبي', subtitle: 'الكتب التي اخترتها', open: () => const ShelfScreen()),
-      (icon: Icons.radio_rounded, title: 'إذاعة القرآن الكريم', subtitle: 'بث مباشر من القاهرة', open: () => const RadioScreen()),
+      (icon: Icons.radio_rounded, title: 'إذاعة القرآن الكريم', subtitle: 'بث مباشر من القاهرة', open: () => const SiteRadioScreen()),
       (icon: Icons.grid_view_rounded, title: 'جميع الأقسام', subtitle: 'كل ما في التطبيق في مكان واحد', open: () => const AllSectionsScreen()),
     ];
 
@@ -256,13 +258,13 @@ class _LibTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                width: 38,
-                height: 38,
+                width: 34,
+                height: 34,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: p.isDark ? MaabColors.green700 : const Color(0xFFDDEDE4),
@@ -271,8 +273,9 @@ class _LibTile extends StatelessWidget {
                     size: 20,
                     color: p.isDark ? MaabColors.gold400 : MaabColors.green600),
               ),
-              const SizedBox(height: 8),
-              Text(
+              const SizedBox(height: 5),
+              Flexible(
+                child: Text(
                 title,
                 maxLines: 2,
                 textAlign: TextAlign.center,
@@ -284,6 +287,7 @@ class _LibTile extends StatelessWidget {
                   height: 1.25,
                   color: p.text,
                 ),
+              ),
               ),
             ],
           ),

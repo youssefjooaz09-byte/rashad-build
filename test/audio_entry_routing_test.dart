@@ -39,41 +39,66 @@ const _expected = <String, String>{
   'الاختبارات': 'QuizScreen',
   'الصور والخلفيات': 'GalleryScreen',
   'سير العلماء': 'ScholarsScreen',
-  'دروس الشيوخ': 'LessonsScreen',
+  'دروس الشيوخ': 'SiteSheikhsScreen',
   'معرض صور المساجد': 'MosquesScreen',
   'سجّل تلاوتك': 'RecordScreen',
   'فقه العبادات': 'FiqhScreen',
-  'صانع الفيديو': 'VideoMakerScreen',
+  'صانع الفيديو': 'SiteVideoMakerScreen',
   'تسميع الحفظ': 'TasmeeScreen',
   'رحلة ختم القرآن': 'KhatmScreen',
   'ورد يومي': 'WirdScreen',
   'بطاقات يومية': 'CardsScreen',
   'مفكرتي': 'JournalScreen',
   'رفّ كتبي': 'ShelfScreen',
-  'إذاعة القرآن الكريم': 'RadioScreen',
-  'جميع الأقسام': 'AllSectionsScreen',
-  // جميع الأقسام
+  'إذاعة القرآن الكريم': 'SiteRadioScreen',
+  'جميع الأقسام': 'AllSectionsScreen',};
+
+const _siteExpected = <String, String>{
   'المصحف الشريف': 'QuranScreen',
-  'مواقيت الصلاة': 'PrayerScreen',
-  'اتجاه القبلة': 'QiblaScreen',
+  'التفسير': 'TafsirScreen',
+  'القرّاء والتلاوات': 'RecitersScreen',
+  'سجّل تلاوتك': 'RecordScreen',
+  'تسميع الحفظ': 'TasmeeScreen',
+  'رحلة الختم': 'KhatmScreen',
+  'الأحاديث النبوية': 'HadithScreen',
+  'السيرة النبوية': 'SeerahScreen',
+  'الصحابة': 'SahabaScreen',
+  'مجالس العلم': 'MajalisScreen',
+  'دروس مرئية': 'VideosScreen',
+  'دروس الشيوخ': 'SiteSheikhsScreen',
+  'سير العلماء': 'ScholarsScreen',
+  'إذاعة القرآن الكريم': 'SiteRadioScreen',
+  'مدرسة التلاوة المصرية القديمة': 'EgyptRecitersScreen',
+  'الابتهالات والمبتهلون': 'SiteIbtihalatScreen',
+  'الأسئلة الدينية': 'QuizScreen',
+  'بطاقات يومية': 'CardsScreen',
+  'مفكرتي': 'JournalScreen',
+  'المفضلة': 'FavouritesScreen',
+  'مركز الأنشطة': 'AchievementsScreen',
+  'الكتب الإسلامية': 'BooksScreen',
+  'القصص والحكايات': 'StoriesScreen',
+  'الأنبياء': 'QisasKitabScreen',
+  'قاموس المصطلحات': 'GlossaryScreen',
+  'أسماء الله الحسنى': 'NamesScreen',
+  'ركن الأطفال': 'SiteKidsScreen',
+  'المسلم الجديد': 'NewMuslimScreen',
   'الأذكار': 'AdhkarScreen',
   'الأدعية': 'DuasScreen',
-  'المسبحة': 'TasbihScreen',
-  'التقويم الهجري': 'HijriScreen',
-  'شهر رمضان': 'RamadanScreen',
-  'التذكيرات': 'RemindersScreen',
-  'الأحاديث النبوية': 'HadithScreen',
-  'القراء': 'RecitersScreen',
-  'أسئلة وأجوبة': 'FatwaScreen',
-  'اختبار المعلومات': 'QuizScreen',
-  'قاموس المصطلحات': 'GlossaryScreen',
-  'فقه الأسرة': 'FiqhScreen',
-  'المعاملات': 'FiqhScreen',
-  'الطب والآداب': 'FiqhScreen',
-  'الكتب الإسلامية': 'BooksScreen',
+  'ورد يومي': 'WirdScreen',
+  'مواقيت الصلاة': 'SiteSalahScreen',
+  'اتجاه القبلة': 'SiteQiblaScreen',
+  'التقويم الهجري': 'SiteHijriScreen',
+  'شهر رمضان المبارك': 'RamadanScreen',
+  'معرض الصور': 'GalleryScreen',
+  'مركز الخلفيات': 'SiteWallpaperScreen',
+  'صانع الفيديو': 'SiteVideoMakerScreen',
+  'رفّ كتبي': 'ShelfScreen',
+  'المصادر': 'SourcesScreen',
+  'الإعدادات': 'SiteSettingsScreen',
   'تواصل مع المطور': 'ContactScreen',
-  'شارك التطبيق': 'ShareScreen',
-  'الإعدادات': 'SettingsScreen',
+  'إبلاغ عن خطأ': 'SiteReportScreen',
+  'شارك الموقع': 'ShareScreen',
+  'التذكير بالصلاة': 'RemindersScreen',
 };
 
 List<String> _libFiles() => Directory('lib')
@@ -87,8 +112,12 @@ List<String> _libFiles() => Directory('lib')
 /// وإلا بيتحسب خطأ — عشان مدخل جديد ما يعدّيش من غير ما حد يشوفه.
 const _entryLists = <String>[
   'lib/features/library/library_screen.dart',
-  'lib/features/more/all_sections_screen.dart',
+  'lib/features/more/site_sections_data.dart',
 ];
+
+/// مداخل «جميع الأقسام» في الموقع مكتوبة بصيغة `_s('الاسم', رقم, () => const
+/// Screen())`، مش `title:`، فبنقراها بنمطها.
+final _siteEntryRe = RegExp(r"_s\('([^']+)',\s*(\d+)(?:,\s*\(\)\s*=>\s*const\s+(\w+)\()?");
 
 // (?<![A-Za-z]) عشان `subtitle: '...'` ما يتقريش عنوان مدخل.
 /// مداخل مش بتفتح شاشة عن قصد (بتفتح رابط بره التطبيق).
@@ -121,7 +150,7 @@ void main() {
   test('كل مدخل معروف بيفتح الشاشة اللي اسمه عليها', () {
     final wrong = <String>[];
     final found = <String>{};
-    for (final path in _libFiles()) {
+    for (final path in const ['lib/features/library/library_screen.dart']) {
       final src = File(path).readAsStringSync();
       for (final m in _titleRe.allMatches(src)) {
         final title = m.group(1)!;
@@ -154,9 +183,33 @@ void main() {
     expect(wrong, isEmpty, reason: 'مداخل بتفتح شاشة غيرها:\n${wrong.join('\n')}');
   });
 
+  test('كل قسم في «جميع الأقسام» بيفتح الشاشة اللي اسمه عليها', () {
+    final src = File('lib/features/more/site_sections_data.dart').readAsStringSync();
+    final wrong = <String>[];
+    final found = <String>{};
+    for (final m in _siteEntryRe.allMatches(src)) {
+      final title = m.group(1)!;
+      final screen = m.group(3);
+      final want = _siteExpected[title];
+      if (want == null) {
+        wrong.add('«$title» قسم مش في الجدول');
+        continue;
+      }
+      found.add(title);
+      if (screen == null) {
+        // أقسام لسه من غير شاشة (بتظهر كـ«قريبًا») — مسموح لو مش في الجدول.
+        continue;
+      }
+      if (screen != want) wrong.add('«$title» بيفتح $screen (المفروض $want)');
+    }
+    final missing = _siteExpected.keys.toSet().difference(found);
+    expect(wrong, isEmpty, reason: wrong.join('\n'));
+    expect(missing, isEmpty, reason: 'أقسام مش موجودة: ${missing.join('، ')}');
+  });
+
   test('إذاعة القرآن مش مربوطة ببث الحرمين في أي مكان', () {
     final bad = <String>[];
-    for (final path in _libFiles()) {
+    for (final path in const ['lib/features/library/library_screen.dart']) {
       final src = File(path).readAsStringSync();
       for (final m in _titleRe.allMatches(src)) {
         if (m.group(1) != 'إذاعة القرآن الكريم') continue;

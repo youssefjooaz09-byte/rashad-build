@@ -22,6 +22,7 @@ import 'package:basair/features/more/more_screens.dart';
 import 'package:basair/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:basair/data/site_daily.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:basair/data/live_streams.dart';
 import 'package:basair/features/live/live_screen.dart';
@@ -46,6 +47,7 @@ void main() {
     await ContentRepo.i.load();
     await ExtraRepo.i.load();
     await SahabaData.load();
+    await SiteDaily.i.load();
   });
 
   final screens = <String, Widget>{

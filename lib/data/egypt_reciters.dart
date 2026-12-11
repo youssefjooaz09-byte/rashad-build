@@ -619,7 +619,10 @@ class EgyptReciters extends ChangeNotifier {
   /// بيقول إيه اللي بيشتغل.
   static bool _keep(Map<String, dynamic> t) {
     final url = (t['url'] as String?) ?? '';
-    return url.isNotEmpty;
+    final title = (t['title'] as String?) ?? '';
+    // القسم «تلاوات قرآن بس»: الأذان والدعاء والابتهال والذكر مش تلاوات،
+    // فبتتشال من الكتالوج بدل ما تتعرض كأنها سورة.
+    return url.isNotEmpty && EgyptTrack.isAllowedTitle(title);
   }
 
   static List<EgyptReciter> parse(String body) {

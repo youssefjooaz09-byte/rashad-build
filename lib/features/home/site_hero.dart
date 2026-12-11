@@ -206,17 +206,21 @@ class SiteHero extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Text(
+                      Flexible(
+                        child: Text(
                         'RASHAD · منصة إسلامية مجانية',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: MaabFonts.ui,
                           fontSize: 11.2,
                           fontWeight: FontWeight.w600,
-                          letterSpacing: 11.2 * 0.14,
+                          letterSpacing: 11.2 * 0.10,
                           color: dark
                               ? const Color(0xFFDDC99D)
                               : const Color(0xFF243B59),
                         ),
+                      ),
                       ),
                     ],
                   ),
@@ -286,15 +290,16 @@ class SiteHero extends StatelessWidget {
                   ),
                 ),
                 // .acts
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 12,
+                  runSpacing: 10,
                   children: [
                     _HeroButton(
                       label: 'ابدأ القراءة',
                       primary: true,
                       onTap: () {},
                     ),
-                    const SizedBox(width: 12),
                     _HeroButton(
                       label: 'استكشف الأقسام',
                       primary: false,
