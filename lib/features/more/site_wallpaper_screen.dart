@@ -13,10 +13,8 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/format.dart';
 import '../../data/adhkar_repo.dart';
 import '../../data/content.dart';
-import '../../data/models.dart';
 import '../../data/quran_repo.dart';
 import '../../theme/maab_theme.dart';
-import '../home/site_hero.dart';
 import 'site_page.dart';
 
 /// تصميم خلفية من تصاميم الموقع الستة: تدرّج + نقش.

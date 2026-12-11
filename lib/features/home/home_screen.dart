@@ -1,3 +1,4 @@
+// ignore_for_file: unused_element
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -7,7 +8,6 @@ import '../../core/app_state.dart';
 import '../../core/clock.dart';
 import '../../core/format.dart';
 import '../../core/tabs.dart';
-import '../../data/daily.dart';
 import '../../data/quran_repo.dart';
 import '../../data/site_daily.dart';
 import '../../data/hijri.dart';

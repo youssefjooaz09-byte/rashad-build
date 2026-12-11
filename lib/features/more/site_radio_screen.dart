@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../data/models.dart';
 import '../../data/radio_sources.dart';
 import '../../theme/maab_theme.dart';
 import '../circles/circles_screens.dart' show openUrl;

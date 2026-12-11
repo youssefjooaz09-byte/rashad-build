@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../core/app_state.dart';
 import '../../core/updater.dart';
 import '../../core/format.dart';
 import '../../data/hijri.dart';
-import '../../data/models.dart';
 import '../../data/prayer_times.dart';
 import '../../theme/maab_theme.dart';
 import '../act/act_screens.dart';

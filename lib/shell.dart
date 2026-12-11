@@ -13,7 +13,6 @@ import 'features/home/home_screen.dart';
 import 'features/more/all_sections_screen.dart';
 import 'features/quran/reciters_screen.dart';
 import 'features/quran/quran_screen.dart';
-import 'features/settings/settings_screen.dart';
 import 'features/worship/adhkar_screen.dart';
 import 'theme/maab_widgets.dart';
 import 'theme/maab_theme.dart';

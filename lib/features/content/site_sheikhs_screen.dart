@@ -7,7 +7,6 @@ import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 import '../../core/format.dart';
 import '../../theme/maab_theme.dart';
 import '../../theme/maab_widgets.dart';
-import '../home/site_hero.dart';
 import '../more/site_page.dart';
 
 /// «دروس الشيوخ» بنفس صفحة الموقع: دروس الشيخين (كل السلاسل) من قناتهما على
