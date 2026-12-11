@@ -1,0 +1,19 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    # tool/ سكربتات لقطات محلية بتتنفّذ على الجهاز بس؛ تحليلها بيرفع
+    # warnings (setMockInitialValues في غير test/) وبيوقف الـCI من غير فايدة.
+    - tool/**
+  errors:
+    # Flutter 3.50 deprecates package:flutter/material.dart in favour of
+    # package:material_ui/material_ui.dart. Migrating is a large rename that
+    # breaks on older Flutter SDKs, so keep the classic import and ignore the
+    # SDK-wide notice. Revisit when the app targets a single newer SDK.
+    deprecated_member_use: ignore
+    # Newer SDK lints; harmless here and not present on older analyzers.
+    use_null_aware_elements: ignore
+    unnecessary_underscores: ignore

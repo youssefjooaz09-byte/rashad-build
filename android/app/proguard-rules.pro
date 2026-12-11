@@ -1,0 +1,12 @@
+# قواعد R8 لبصائر: الإضافات التي تستعمل الانعكاس (reflection).
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep class com.dexterous.flutterlocalnotifications.** { *; }
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-keep class com.ryanheise.** { *; }
+-keep class dev.fluttercommunity.workmanager.** { *; }
+-keep class androidx.work.** { *; }
+-keep class com.baseflow.geolocator.** { *; }
+-keep class io.flutter.plugins.** { *; }
+-dontwarn com.google.android.play.core.**
+-dontwarn javax.annotation.**

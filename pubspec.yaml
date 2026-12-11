@@ -1,0 +1,125 @@
+name: basair
+description: "رشاد — تطبيق إسلامي للقرآن والذكر والعلم"
+publish_to: 'none'
+version: 1.16.28+78
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.5.6
+  just_audio: ^0.10.6
+  sensors_plus: ^7.1.1
+  scrollable_positioned_list: ^0.3.8
+  archive: ^3.6.1
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  geolocator: ^13.0.2
+  url_launcher: ^6.3.3
+  video_player: ^2.14.1
+  pdfx: ^2.11.1
+  path_provider: ^2.1.6
+  http: ^1.6.0
+  record: ^7.2.0
+  youtube_player_iframe: ^6.0.4
+  just_audio_background: ^0.0.1-beta.17
+  share_plus: ^13.3.1
+  file_picker: ^13.4.1
+  speech_to_text: ^7.5.0
+  flutter_quick_video_encoder: ^1.7.2
+  package_info_plus: ^10.2.2
+  workmanager: ^0.10.10
+  material_symbols_icons: ^4.2960.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/quran/quran_ar.json
+    - assets/quran/pages.json
+    - assets/data/qisas_stories.json
+    - assets/data/reciters.json
+    - assets/data/places.json.xz
+    - assets/data/daily_hadith.json
+    - assets/data/adhkar.json
+    - assets/data/duas.json
+    - assets/data/hadith_index.json
+    - assets/data/hadith/
+    - assets/data/site_quran.json.xz
+    - assets/data/quiz_bank.json.xz
+    - assets/data/site_tafsir.json.xz
+    - assets/data/tafsir.xz
+    - assets/data/qisas.xz
+    - assets/data/fatwa.json.xz
+    - assets/data/saadi.json.xz
+    - assets/data/seerah.json
+    - assets/data/photos.json
+    - assets/data/names.json
+    - assets/data/glossary.json
+    - assets/data/tajweed.json
+    - assets/data/prophets.json
+    - assets/data/sahaba.json
+    - assets/data/library.json
+    - assets/data/majalis.json
+    - assets/data/videos.json
+    - assets/data/quiz.json
+    - assets/data/stories.json
+    - assets/data/hekayat.json
+    - assets/data/ibtihalat.json
+    - assets/data/egypt_reciters.json
+    - assets/data/egypt_reciters_extra.json
+    - assets/data/topics.json
+    - assets/data/nature.json
+    - assets/data/scholars.json
+    - assets/data/sheikhs.json
+    - assets/data/ghaleez.json
+    - assets/data/mosques.json
+    - assets/img/logo_green.png
+    - assets/img/maab_header.png
+    - assets/data/qisas.json
+    - assets/img/reciters/
+  fonts:
+    - family: PlexArabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Tajawal-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+    - family: ArefRuqaa
+      fonts:
+        - asset: assets/fonts/ArefRuqaa-Regular.ttf
+          weight: 400
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Amiri-Bold.ttf
+          weight: 700
+    - family: QuranMushaf
+      fonts:
+        - asset: assets/fonts/AmiriQuran.ttf
+    - family: UthmanicHafs
+      fonts:
+        - asset: assets/fonts/UthmanicHafs.otf
+

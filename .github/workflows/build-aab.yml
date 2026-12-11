@@ -1,0 +1,74 @@
+name: Build BASAIR AAB (Play upload)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.2
+          channel: stable
+          cache: true
+
+      - name: Ensure Android SDK 36/37 is present
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "platforms;android-37" "build-tools;36.0.0" > /dev/null || true
+
+      - name: Write upload signing config
+        env:
+          KS_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+          STORE_PW: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+          KEY_PW: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+        run: |
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload-keystore.jks"
+          cat > android/key.properties <<EOF
+          storePassword=$STORE_PW
+          keyPassword=$KEY_PW
+          keyAlias=$KEY_ALIAS
+          storeFile=$RUNNER_TEMP/upload-keystore.jks
+          EOF
+          echo "keystore bytes: $(wc -c < "$RUNNER_TEMP/upload-keystore.jks")"
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Build release AAB
+        timeout-minutes: 25
+        run: flutter build appbundle --release --build-name=1.16.16 --build-number=66
+
+      - name: Show output
+        run: ls -la build/app/outputs/bundle/release/
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: maab-upload-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+      - name: Publish AAB release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.8.5-aab
+          name: BASAIR AAB 1.8.5 (Play upload)
+          body: |
+            Play upload bundle 1.8.5+26
+          files: build/app/outputs/bundle/release/app-release.aab
+          fail_on_unmatched_files: true
