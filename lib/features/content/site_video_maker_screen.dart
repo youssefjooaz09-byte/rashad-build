@@ -115,19 +115,23 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
 
   /// كل قارئ في التطبيق عنده ملف فعلي للسورة المختارة — غيره مش بيتعرض.
   /// (كده مفيش اختيار بينتج فيديو صامت من غير ما المستخدم يعرف.)
+  /// شروط إعادة الاستخدام: مصادر mp3quran هي اللي ترخيصها بيسمح بإعادة
+  /// الاستخدام، فهي وحدها المتاحة للتصدير. أي مصدر تاني (أرشيف الإنترنت،
+  /// way2quran) لسه مش متحقَّق من شروطه، فمش بيدخل قائمة التصدير — مع إن
+  /// سماعه في التطبيق زي ما هو.
+  static bool _exportable(String url) {
+    final host = Uri.tryParse(url)?.host ?? '';
+    return host.endsWith('mp3quran.net');
+  }
+
   List<(String, String)> get _audioSources {
     final out = <(String, String)>[];
     for (final r in RecitersRepo.i.list) {
       if (!r.streamable || !r.hasSurah(_surah)) continue;
+      final url = r.urlFor(_surah);
+      if (!_exportable(url)) continue;
       final label = r.riwaya.isEmpty ? r.name : '${r.name} — ${r.riwaya}';
-      out.add((label, r.urlFor(_surah)));
-    }
-    for (final e in EgyptReciters.i.list) {
-      for (final tr in e.tracks) {
-        if (tr.sn != _surah || tr.partial) continue;
-        out.add(('${e.name} — ${tr.title}', tr.url));
-        break;
-      }
+      out.add((label, url));
     }
     return out;
   }
@@ -566,8 +570,9 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
         const SizedBox(height: 6),
         Text(
           sources.isEmpty
-              ? 'مفيش قارئ في التطبيق عنده السورة دي.'
-              : '${ar(sources.length)} قارئ عندهم سورة ${QuranRepo.i.surah(_surah).name}',
+              ? 'مفيش مصدر متاح للتصدير للسورة دي.'
+              : '${ar(sources.length)} مصدرًا متاحًا للتصدير لسورة '
+                  '${QuranRepo.i.surah(_surah).name} (تلاوات mp3quran)',
           textAlign: TextAlign.right,
           style: TextStyle(fontSize: 11, color: p.muted),
         ),
