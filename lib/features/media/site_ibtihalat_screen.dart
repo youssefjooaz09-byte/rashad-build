@@ -141,7 +141,7 @@ class _SiteIbtihalatScreenState extends State<SiteIbtihalatScreen> {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_left_rounded, size: 18, color: p.muted),
+              Icon(Icons.chevron_right_rounded, size: 18, color: p.muted),
             ],
           ),
         ),
