@@ -22,7 +22,6 @@ import 'package:basair/shell.dart';
 import 'package:basair/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:basair/data/site_daily.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _log = File('/tmp/audit/taps.log');

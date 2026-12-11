@@ -101,12 +101,6 @@ const _siteExpected = <String, String>{
   'التذكير بالصلاة': 'RemindersScreen',
 };
 
-List<String> _libFiles() => Directory('lib')
-    .listSync(recursive: true)
-    .whereType<File>()
-    .map((f) => f.path)
-    .where((p) => p.endsWith('.dart'))
-    .toList();
 
 /// الملفين اللي فيهم قوايم المداخل. أي مدخل فيهم لازم يكون في الجدول،
 /// وإلا بيتحسب خطأ — عشان مدخل جديد ما يعدّيش من غير ما حد يشوفه.
