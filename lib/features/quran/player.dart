@@ -10,6 +10,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/app_state.dart';
 import '../../data/models.dart';
 
 /// عنصر في قائمة التشغيل العامة.
@@ -32,7 +33,7 @@ class AudioItem {
   final bool live;
 }
 
-enum PlayMode { sequential, repeatOne, shuffle }
+enum PlayMode { sequential, repeatOne, repeatAll, shuffle }
 
 /// مشغّل واحد لكل التطبيق: التلاوات والدروس والابتهالات والإذاعة كلها تمر منه،
 /// والشريط السفلي والإشعار يتحكمان فيه.
@@ -51,7 +52,16 @@ class AudioController extends ChangeNotifier {
         notifyListeners();
       }
     });
-    player.playerStateStream.listen((_) => notifyListeners());
+    player.playerStateStream.listen((s) {
+      // «الانتقال التلقائي» مقفول: نقف في آخر السورة بدل ما نكمّل للي بعدها.
+      if (s.processingState == ProcessingState.completed &&
+          !autoNext &&
+          player.loopMode == LoopMode.off) {
+        unawaited(player.pause());
+        unawaited(player.seek(Duration.zero));
+      }
+      notifyListeners();
+    });
   }
   static final AudioController i = AudioController._();
 
@@ -70,6 +80,8 @@ class AudioController extends ChangeNotifier {
   int index = 0;
   PlayMode mode = PlayMode.sequential;
   double speed = 1.0;
+  /// الانتقال للي بعدها لما التلاوة تخلص (بيتغيّر من الإعدادات).
+  bool autoNext = true;
   bool loading = false;
   String? error;
 
@@ -234,23 +246,48 @@ class AudioController extends ChangeNotifier {
       case PlayMode.repeatOne:
         await player.setShuffleModeEnabled(false);
         await player.setLoopMode(LoopMode.one);
+      case PlayMode.repeatAll:
+        await player.setShuffleModeEnabled(false);
+        await player.setLoopMode(LoopMode.all);
       case PlayMode.shuffle:
         await player.setShuffleModeEnabled(true);
         await player.setLoopMode(LoopMode.all);
     }
   }
 
-  Future<void> setMode(PlayMode m) async {
+  Future<void> setMode(PlayMode m, {AppState? state}) async {
     mode = m;
     await _applyMode();
+    if (state != null) {
+      await state.setPlayMode(switch (m) {
+        PlayMode.sequential => 'متتابع',
+        PlayMode.repeatOne => 'تكرار السورة',
+        PlayMode.repeatAll || PlayMode.shuffle => 'تكرار الكل',
+      });
+    }
+    notifyListeners();
+  }
+
+  /// بيطبّق إعدادات التلاوة المحفوظة (النمط والسرعة) على المشغّل.
+  Future<void> applySaved(AppState state) async {
+    mode = switch (state.playModeLabel) {
+      'تكرار السورة' => PlayMode.repeatOne,
+      'تكرار الكل' => PlayMode.repeatAll,
+      _ => PlayMode.sequential,
+    };
+    speed = state.playSpeed;
+    autoNext = state.autoNext;
+    await _applyMode();
+    await player.setSpeed(speed);
     notifyListeners();
   }
 
   Future<void> cycleMode() => setMode(PlayMode.values[(mode.index + 1) % PlayMode.values.length]);
 
-  Future<void> setSpeed(double v) async {
+  Future<void> setSpeed(double v, {AppState? state}) async {
     speed = v;
     await player.setSpeed(v);
+    if (state != null) await state.setPlaySpeed(v);
     notifyListeners();
   }
 

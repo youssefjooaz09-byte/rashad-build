@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
 import 'core/app_state.dart';
+import 'features/quran/player.dart';
 import 'core/bg_update.dart';
 import 'core/reminders.dart';
 import 'data/adhan_library.dart';
@@ -18,7 +19,9 @@ import 'data/extra_repo.dart';
 import 'data/quran_repo.dart';
 import 'data/tajweed.dart';
 import 'features/quran/mushaf_page.dart';
+import 'data/device_city.dart';
 import 'data/reciters_repo.dart';
+import 'data/site_daily.dart';
 import 'theme/app_theme.dart';
 import 'theme/maab_theme.dart';
 import 'theme/palette.dart';
@@ -98,6 +101,15 @@ class _BootState extends State<_Boot> {
   Future<void> _start() async {
     try {
       final state = await AppState.load();
+      unawaited(AudioController.i.applySaved(state));
+      // زي الموقع: المدينة بتتحدّد من موقع الزائر. لو المستخدم اختار مدينة
+      // بنفسه قبل كده، اختياره هو اللي يمشي.
+      if (!state.cityChosenByUser) {
+        unawaited(() async {
+          final c = await cityFromDevice();
+          if (c != null) await state.setCity(c, byUser: false);
+        }());
+      }
       // بيانات القرآن أساسية: لو فشلت مفيش تطبيق. الباقي معزول: أي ملف تالف
       // بيتسجّل في اللوج وباقي التطبيق بيفتح.
       //
@@ -122,6 +134,7 @@ class _BootState extends State<_Boot> {
         QuranRepo.i.load(),
         soft('Tajweed', Tajweed.i.load),
         soft('Daily', Daily.i.load),
+        soft('SiteDaily', SiteDaily.i.load),
         soft('Adhkar', AdhkarRepo.i.load),
         soft('Extra', ExtraRepo.i.load),
         soft('Reciters', RecitersRepo.i.load),

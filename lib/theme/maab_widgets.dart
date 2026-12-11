@@ -576,7 +576,15 @@ class MaabNavItem {
     required this.label,
     this.selected = false,
     this.onTap,
+    this.asset,
+    this.emoji,
   });
+
+  /// أيقونة الموقع نفسها (PNG محوّل من SVG الأصلي) لو موجودة.
+  final String? asset;
+
+  /// الموقع بيستخدم إيموجي في تاب واحد (🎧 التلاوات) — بنستخدمه زي ما هو.
+  final String? emoji;
 
   final IconData icon;
   final String label;
@@ -587,35 +595,35 @@ class MaabNavItem {
 /// الشريط السفلي العائم: كبسولة بحدّ ذهبي رفيع وظل خفيف، والعنصر المختار
 /// بيبقى ذهبي وفوقه شرطة ذهبية قصيرة زي شاشات المرجع.
 class MaabNavBar extends StatelessWidget {
-  const MaabNavBar({super.key, required this.items, this.floating = true});
+  const MaabNavBar({super.key, required this.items, this.floating = false});
 
   final List<MaabNavItem> items;
+
+  /// محفوظ للتوافق — الشريط بقى زي الموقع: عريض ولازق في الأرض.
   final bool floating;
 
   @override
   Widget build(BuildContext context) {
     final p = MaabTheme.paletteOf(context);
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(18, 8, 18, floating ? 14 : 0),
-        child: Container(
-          height: 66,
-          decoration: BoxDecoration(
-            // في الوضع الغامق الشريط على green800 مش surfaceAlt: الليبل
-            // العادي #CFDCD2 كان ٣.٨٨:١ والذهبي ٣.٧٩:١ على #0B7760،
-            // والاتنين بيعدّوا ٤.٥ على #06392B من غير ما نلمس ألوان النصّ.
-            color: p.isDark ? MaabColors.green800 : p.surface,
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: p.gold.withValues(alpha: 0.30)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: p.isDark ? 0.35 : 0.08),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
-              ),
-            ],
+    // قياسات #bnav من الموقع: ارتفاع ٥٨، خلفية بيضا، حدّ علوي ذهبي ١px،
+    // ظل 0 -4 16، أيقونة ٣٠، ليبل ١١.٥٢.
+    return Container(
+      decoration: BoxDecoration(
+        color: p.isDark ? const Color(0xFF172B46) : Colors.white,
+        border: const Border(top: BorderSide(color: Color(0xFFC5A66A))),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF172B46)
+                .withValues(alpha: p.isDark ? 0.35 : 0.10),
+            blurRadius: 16,
+            offset: const Offset(0, -4),
           ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 58,
           child: Row(
             children: [
               for (final it in items) Expanded(child: _Cell(item: it)),
@@ -635,35 +643,47 @@ class _Cell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = MaabTheme.paletteOf(context);
-    final ink = item.selected ? p.goldInk : p.muted;
+    final ink = p.isDark ? const Color(0xFFF5F0E6) : const Color(0xFF263449);
     return InkWell(
       onTap: item.onTap,
-      borderRadius: BorderRadius.circular(24),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            height: 3,
-            width: item.selected ? 26 : 0,
-            decoration: BoxDecoration(
-              color: p.gold,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(height: 5),
-          Icon(item.icon, size: 21, color: ink),
-          const SizedBox(height: 3),
+          if (item.emoji != null)
+            Text(item.emoji!, style: const TextStyle(fontSize: 24, height: 1))
+          else if (item.asset != null)
+            Image.asset(
+              item.asset!,
+              width: 30,
+              height: 30,
+              filterQuality: FilterQuality.high,
+              color: ink,
+              colorBlendMode: BlendMode.srcIn,
+            )
+          else
+            Icon(item.icon, size: 30, color: ink),
+          const SizedBox(height: 1),
           Text(
             item.label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: MaabFonts.ui,
-              fontSize: 12,
+              fontSize: 11.52,
               height: 1.1,
-              fontWeight: item.selected ? FontWeight.w700 : FontWeight.w500,
+              fontWeight: FontWeight.w400,
               color: ink,
+            ),
+          ),
+          // .on — خطّ ذهبي تحت الليبل زي الموقع
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: 2,
+            width: item.selected ? 22 : 0,
+            margin: const EdgeInsets.only(top: 3),
+            decoration: BoxDecoration(
+              color: p.gold,
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
         ],

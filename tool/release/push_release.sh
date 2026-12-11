@@ -13,7 +13,7 @@ set -euo pipefail
 
 REPO="youssefjooaz09-byte/basair-app"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-NEW_VERSION="1.16.28+78"
+NEW_VERSION="1.16.29+79"
 WORK="${WORK:-/tmp/maab_release}"
 MODE="${1:---dry-run}"
 

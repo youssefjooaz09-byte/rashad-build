@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,6 +15,7 @@ import '../../data/site_quran.dart';
 import 'ayah_card_screen.dart';
 import 'mushaf_page.dart';
 import 'mushaf_reader_screen.dart';
+import '../../core/keep_awake.dart';
 import '../../theme/maab_theme.dart';
 
 /// قارئ الموقع سابقًا كان بألوانه الخاصة (`css/style.css` في مستودع الموقع).
@@ -43,6 +45,7 @@ class _SiteQuranIndexScreenState extends State<SiteQuranIndexScreen> {
   @override
   void initState() {
     super.initState();
+    applyKeepAwake();
     SiteQuran.i.load().then((_) {
       if (mounted) setState(() {});
     });
@@ -260,6 +263,7 @@ class _SiteSurahReaderScreenState extends State<SiteSurahReaderScreen> {
 
   @override
   void dispose() {
+    WakelockPlus.disable();
     for (final r in _recs) {
       r.dispose();
     }
@@ -927,5 +931,6 @@ class _AudioBar extends StatelessWidget {
       ),
     );
   }
+
 }
 

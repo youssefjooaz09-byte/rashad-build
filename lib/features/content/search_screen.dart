@@ -182,7 +182,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               dense: true,
                               contentPadding: EdgeInsets.zero,
                               title: Text(h.text, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5)),
-                              subtitle: Text('${h.book.name} · ${h.chapter.t} · ${ar(h.number)}', style: theme.textTheme.labelSmall),
+                              subtitle: Text('${h.book.name} · ${h.chapter.t} · ${h.part.isNotEmpty ? ar(h.part).replaceAll('.', '٫') : ar(h.number)}', style: theme.textTheme.labelSmall),
                               onTap: () => Navigator.of(context).push(MaterialPageRoute(
                                   builder: (_) => HadithChapterScreen(book: h.book, chapter: h.chapter))),
                             )),

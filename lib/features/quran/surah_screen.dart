@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../../core/app_state.dart';
@@ -10,6 +12,7 @@ import '../../data/models.dart';
 import '../../data/quran_repo.dart';
 import 'mushaf_page.dart';
 import '../../theme/app_theme.dart';
+import '../../core/keep_awake.dart';
 import '../../theme/maab_theme.dart';
 import 'ayah_player_screen.dart';
 import 'reciter_picker.dart';
@@ -104,6 +107,7 @@ class _SurahScreenState extends State<SurahScreen> {
   @override
   void initState() {
     super.initState();
+    applyKeepAwake();
     _surahNumber = widget.surahNumber;
     _initialRow = widget.initialAyah == null
         ? _Mushaf.i.headerRow(widget.surahNumber)
@@ -114,6 +118,7 @@ class _SurahScreenState extends State<SurahScreen> {
 
   @override
   void dispose() {
+    WakelockPlus.disable();
     _positions.itemPositions.removeListener(_onPositions);
     _saveTimer?.cancel();
     super.dispose();
@@ -487,5 +492,6 @@ class _SurahScreenState extends State<SurahScreen> {
       ),
     );
   }
+
 }
 

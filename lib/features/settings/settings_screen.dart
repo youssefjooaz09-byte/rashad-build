@@ -17,6 +17,7 @@ import '../more/all_sections_screen.dart';
 import '../circles/circles_screens.dart' show openUrl;
 import '../more/more_screens.dart';
 import '../quran/reciter_picker.dart';
+import '../quran/reciters_screen.dart';
 import '../ramadan/ramadan_screen.dart';
 import 'reminders_screen.dart';
 import 'sources_screen.dart';
@@ -238,6 +239,20 @@ class SettingsScreen extends StatelessWidget {
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const StorageScreen()),
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.queue_music_rounded, color: p.goldInk),
+                  title: const Text('قوائم التشغيل والتنزيلات'),
+                  subtitle: const Text(
+                    'قوائمك المحفوظة والملفات اللي نزّلتها على جهازك.',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const PlaylistsDownloadsScreen(),
+                    ),
                   ),
                 ),
               ],

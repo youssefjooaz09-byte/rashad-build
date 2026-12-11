@@ -186,6 +186,11 @@ class _HadithChapterScreenState extends State<HadithChapterScreen> {
             separatorBuilder: (_, i) => const SizedBox(height: 14),
             itemBuilder: (context, i) {
               final number = rows[i][0] as int;
+              // الموقع بيعرض الحديث المقسّم أجزاء برقم عشري (٦٩٠٫٢)، فبنحفظ
+              // الجزء كعنصر تالت ونعرضه بنفس الشكل.
+              final label = rows[i].length > 2
+                  ? ar(rows[i][2].toString()).replaceAll('.', '٫')
+                  : ar(number);
               final text = rows[i][1].toString();
               final id = '${widget.book.id}-${widget.chapter.b}-$number';
               final fav = AppScope.of(context).isFavourite('hadith', id);
@@ -198,7 +203,7 @@ class _HadithChapterScreenState extends State<HadithChapterScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            'حديث ${ar(number)}',
+                            'حديث $label',
                             style: tt.labelSmall?.copyWith(color: p.muted),
                           ),
                         ),

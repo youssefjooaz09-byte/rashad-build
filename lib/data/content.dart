@@ -453,7 +453,13 @@ class ContentRepo {
         for (final row in rows) {
           final text = row[1].toString();
           if (text.contains(raw) || QuranRepo.normalize(text).contains(q)) {
-            hits.add(HadithHit(book: book, chapter: ch, number: row[0] as int, text: text));
+            hits.add(HadithHit(
+              book: book,
+              chapter: ch,
+              number: row[0] as int,
+              part: row.length > 2 ? row[2].toString() : '',
+              text: text,
+            ));
             if (hits.length >= limit) return hits;
           }
         }
@@ -465,9 +471,18 @@ class ContentRepo {
 }
 
 class HadithHit {
-  const HadithHit({required this.book, required this.chapter, required this.number, required this.text});
+  const HadithHit({
+    required this.book,
+    required this.chapter,
+    required this.number,
+    required this.text,
+    this.part = '',
+  });
   final HadithBook book;
   final HadithChapter chapter;
   final int number;
+
+  /// رقم الحديث كما يعرضه الموقع لو المصدر قسّمه (مثال: 690.2).
+  final String part;
   final String text;
 }

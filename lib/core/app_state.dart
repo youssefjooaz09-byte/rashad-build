@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import '../data/prayer_times.dart';
+import '../theme/maab_theme.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,6 +17,12 @@ class AppState extends ChangeNotifier {
     final st = AppState._(prefs);
     await st._seedPrayerDefaults();
     st._applyPrayerSettings();
+    // خط النص وتباعد الأسطر بيسروا على الثيم قبل أول رسم.
+    MaabTextPrefs.family = st.siteFontFamily;
+    MaabTextPrefs.bodyFamily = st.siteBodyFamily;
+    MaabTextPrefs.lineScale = st.lineSpacingLabel == 'افتراضي'
+        ? 1.0
+        : (lineSpacings[st.lineSpacingLabel] ?? 1.0);
     return st;
   }
 
@@ -65,6 +72,128 @@ class AppState extends ChangeNotifier {
     final v = _prefs.get(key);
     if (v is num) return v.toDouble();
     return fallback;
+  }
+
+  // ---- نص الموقع: الخط وتباعد الأسطر ----
+  /// خيارات خط النص زي الموقع: الافتراضي، أميري، شهرزاد الجديد، نسخ.
+  /// القيمة '' = الافتراضي (نص الموقع Tajawal، والقرآن أميري).
+  static const siteFonts = <String, String>{
+    'الافتراضي': '',
+    'أميري': 'Amiri',
+    'شهرزاد الجديد': 'ScheherazadeNew',
+    'نسخ': 'NotoNaskhArabic',
+  };
+
+  String get siteFontLabel {
+    final v = _prefs.getString('siteFont') ?? '';
+    for (final e in siteFonts.entries) {
+      if (e.value == v) return e.key;
+    }
+    return siteFonts.keys.first;
+  }
+
+  /// الخط المختار للنص القرآني (أو أميري لو الاختيار افتراضي).
+  String get siteFontFamily {
+    final v = siteFonts[siteFontLabel] ?? '';
+    return v.isEmpty ? MaabFonts.scripture : v;
+  }
+
+  /// الخط المختار لبقية نص الموقع (null = الافتراضي).
+  String? get siteBodyFamily {
+    final v = siteFonts[siteFontLabel] ?? '';
+    return v.isEmpty ? null : v;
+  }
+
+  Future<void> setSiteFont(String label) async {
+    final v = siteFonts[label] ?? '';
+    await _prefs.setString('siteFont', v);
+    MaabTextPrefs.family = v.isEmpty ? MaabFonts.scripture : v;
+    MaabTextPrefs.bodyFamily = v.isEmpty ? null : v;
+    notifyListeners();
+  }
+
+  static const lineSpacings = <String, double>{
+    'افتراضي': 1.0,
+    'ضيّق': 0.85,
+    'متوسط': 1.15,
+    'واسع': 1.35,
+  };
+
+  String get lineSpacingLabel {
+    final v = _readDouble('lineScale', 1.0);
+    for (final e in lineSpacings.entries) {
+      if ((e.value - v).abs() < 0.01) return e.key;
+    }
+    return 'افتراضي';
+  }
+
+  Future<void> setLineSpacing(String label) async {
+    final v = lineSpacings[label] ?? 1.0;
+    await _prefs.setDouble('lineScale', v);
+    MaabTextPrefs.lineScale = v;
+    notifyListeners();
+  }
+
+  // ---- إبقاء الشاشة مضاءة ----
+  bool get keepAwake => _prefs.getBool('keepAwake') ?? false;
+
+  Future<void> setKeepAwake(bool v) async {
+    await _prefs.setBool('keepAwake', v);
+    notifyListeners();
+  }
+
+  // ---- إعدادات التلاوة ----
+  bool get autoNext => _prefs.getBool('autoNext') ?? true;
+
+  Future<void> setAutoNext(bool v) async {
+    await _prefs.setBool('autoNext', v);
+    notifyListeners();
+  }
+
+  static const playModes = <String, String>{
+    'متتابع': 'sequential',
+    'تكرار السورة': 'repeatOne',
+    'تكرار الكل': 'repeatAll',
+  };
+
+  String get playModeLabel {
+    final v = _prefs.getString('playMode') ?? 'sequential';
+    for (final e in playModes.entries) {
+      if (e.value == v) return e.key;
+    }
+    return playModes.keys.first;
+  }
+
+  Future<void> setPlayMode(String label) async {
+    await _prefs.setString('playMode', playModes[label] ?? 'sequential');
+    notifyListeners();
+  }
+
+  static const playSpeeds = <double>[0.75, 1.0, 1.25, 1.5, 2.0];
+
+  double get playSpeed {
+    final v = _readDouble('playSpeed', 1.0);
+    return playSpeeds.contains(v) ? v : 1.0;
+  }
+
+  Future<void> setPlaySpeed(double v) async {
+    await _prefs.setDouble('playSpeed', v);
+    notifyListeners();
+  }
+
+  /// ينسى موضع القراءة والتلاوة.
+  Future<void> forgetReadingPosition() async {
+    for (final k in [
+      'lastSurah',
+      'lastAyah',
+      'lastSurahName',
+      'lastPage',
+      'siteLastSurah',
+      'quranLastPage',
+    ]) {
+      await _prefs.remove(k);
+    }
+    notifyListeners();
   }
 
   double get quranScale => _readDouble('quranScale', 1.0).clamp(0.8, 1.6).toDouble();
@@ -321,12 +450,13 @@ class AppState extends ChangeNotifier {
     // مدى كل مفتاح رقمي: فحص __app بيمنع ملف تطبيق تاني، لكنه مش بيمنع
     // ملف رشاد نفسه فيه قيمة تالفة (quranScale: 999). بنحصرها هنا كمان،
     // مش بس في الـgetters، عشان القيمة الغلط ما تفضلش متخزّنة.
-    const doubleKeys = {'quranScale', 'adhkarScale'};
+    const doubleKeys = {'quranScale', 'adhkarScale', 'qisasSpeed'};
     // مش const لأن cityIndex بيحسب آخر مدينة من kCities.length.
     final ranges = <String, (num, num)>{
       'quranScale': (0.8, 1.6),
       // نفس سقف setAdhkarScale والسلايدر بالظبط: ١.٦.
       'adhkarScale': (0.8, 1.6),
+      'qisasSpeed': (0.75, 2.0),
       'lastSurah': (0, 114),
       'lastAyah': (0, 286),
       'wakeMin': (5, 180),
@@ -387,6 +517,48 @@ class AppState extends ChangeNotifier {
 
   Future<void> setAdhkarScale(double v) async {
     await _prefs.setDouble('adhkarScale', v.clamp(0.8, 1.6));
+    notifyListeners();
+  }
+
+  // ---- قصص الأنبياء ----
+  /// سرعة تشغيل القصص (٠.٧٥× – ٢×).
+  double get qisasSpeed =>
+      _readDouble('qisasSpeed', 1.0).clamp(0.75, 2.0).toDouble();
+
+  Future<void> setQisasSpeed(double v) async {
+    await _prefs.setDouble('qisasSpeed', v.clamp(0.75, 2.0));
+    notifyListeners();
+  }
+
+  /// آخر موضع في القصص: القصة + الجزء (يبدأ من ٠) + الثانية.
+  ({String story, int part, int second})? get qisasPos {
+    final raw = _prefs.getString('qisasPos');
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      final story = m['story'];
+      if (story is! String || story.isEmpty) return null;
+      final part = m['part'];
+      final second = m['second'];
+      return (
+        story: story,
+        part: (part is int ? part : 0).clamp(0, 500),
+        second: (second is int ? second : 0).clamp(0, 360000),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> saveQisasPos({
+    required String story,
+    required int part,
+    required int second,
+  }) async {
+    await _prefs.setString(
+      'qisasPos',
+      jsonEncode({'story': story, 'part': part.clamp(0, 500), 'second': second.clamp(0, 360000)}),
+    );
     notifyListeners();
   }
 
@@ -547,8 +719,13 @@ class AppState extends ChangeNotifier {
     return _defaultCity;
   }
 
-  Future<void> setCity(City c) async {
+  /// هل المستخدم اختار مدينته بنفسه؟ لو لأ، التطبيق بيجرّب موقع الجهاز
+  /// زي ما الموقع بيجيب مدينة الزائر.
+  bool get cityChosenByUser => _prefs.getBool('cityPicked') ?? false;
+
+  Future<void> setCity(City c, {bool byUser = true}) async {
     await _prefs.setString('place', jsonEncode(c.toJson()));
+    if (byUser) await _prefs.setBool('cityPicked', true);
     notifyListeners();
   }
 

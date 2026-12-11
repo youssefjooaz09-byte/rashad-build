@@ -8,9 +8,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('bundled stories load with their parts and text', () async {
+    QisasRepo.allowRemote = false; // الاختبار على المضمّن، من غير نت
     final stories = await QisasRepo.i.load();
-    expect(stories.length, 9);
-    expect(stories.map((s) => s.parts.length).reduce((a, b) => a + b), 93);
+    // الفهرس اتحدّث من بيانات الموقع: ١٦ قصة / ١١٦ مقطع.
+    expect(stories.length, 16);
+    expect(stories.map((s) => s.parts.length).reduce((a, b) => a + b), 116);
     for (final s in stories) {
       for (final p in s.parts) {
         expect(p.url, startsWith('https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/qisas/'));

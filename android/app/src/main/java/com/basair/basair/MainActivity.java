@@ -1,6 +1,21 @@
 package com.basair.basair;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaFormat;
+import android.media.MediaMuxer;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.content.Intent;
 import android.media.AudioManager;
 import android.net.ConnectivityManager;
@@ -14,6 +29,9 @@ import android.provider.Settings;
 
 import androidx.annotation.NonNull;
 
+import java.io.File;
+import java.nio.ByteBuffer;
+
 import com.ryanheise.audioservice.AudioServiceActivity;
 
 import io.flutter.embedding.engine.FlutterEngine;
@@ -21,6 +39,7 @@ import io.flutter.plugin.common.MethodChannel;
 
 public class MainActivity extends AudioServiceActivity {
     private static final String CHANNEL = "maab/sound";
+    private static final String VIDEO_CHANNEL = "rashad/videomaker";
 
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
@@ -107,6 +126,61 @@ public class MainActivity extends AudioServiceActivity {
                         default:
                             result.notImplemented();
                     }
+                });
+
+        // صانع الفيديو: رسم الإطارات على Canvas الجهاز ثم ترميز H.264
+        // بMediaCodec وكتابة MP4 بMediaMuxer — بدون أي مكتبة خارجية.
+        final MethodChannel videoChannel = new MethodChannel(
+                flutterEngine.getDartExecutor().getBinaryMessenger(), VIDEO_CHANNEL);
+        videoChannel.setMethodCallHandler((call, result) -> {
+                    if ("probe".equals(call.method)) {
+                        final String p = call.argument("path");
+                        new Thread(() -> {
+                            long us = p == null ? 0L : VideoMaker.probeAudioUs(p);
+                            runOnUiThread(() -> result.success(us));
+                        }).start();
+                        return;
+                    }
+                    if (!"make".equals(call.method)) {
+                        result.notImplemented();
+                        return;
+                    }
+                    final int width = call.argument("width");
+                    final int height = call.argument("height");
+                    final String text = call.argument("text");
+                    final double fontScale = call.argument("fontScale") == null ? 1.0
+                            : ((Number) call.argument("fontScale")).doubleValue();
+                    final int color = call.argument("color") == null ? Color.WHITE
+                            : ((Number) call.argument("color")).intValue();
+                    final boolean goldFrame = Boolean.TRUE.equals(call.argument("goldFrame"));
+                    final int effect = call.argument("effect") == null ? 0
+                            : ((Number) call.argument("effect")).intValue();
+                    final String header = call.argument("header");
+                    final String scene = call.argument("scene");
+                    final double opacity = call.argument("opacity") == null ? 0.0
+                            : ((Number) call.argument("opacity")).doubleValue();
+                    final String credit = call.argument("credit");
+                    final String audio = call.argument("audio");
+                    final long audioStartUs = call.argument("audioStartUs") == null ? 0L
+                            : ((Number) call.argument("audioStartUs")).longValue();
+                    new Thread(() -> {
+                        try {
+                            File out = VideoMaker.render(MainActivity.this, width, height,
+                                    text == null ? "" : text, (float) fontScale, color,
+                                    goldFrame, effect, header == null ? "" : header,
+                                    scene, (float) opacity, credit == null ? "" : credit,
+                                    audio, audioStartUs,
+                                    (fraction, totalUs) -> runOnUiThread(() -> {
+                                        java.util.Map<String, Object> m = new java.util.HashMap<>();
+                                        m.put("fraction", fraction);
+                                        m.put("totalUs", totalUs);
+                                        videoChannel.invokeMethod("progress", m);
+                                    }));
+                            runOnUiThread(() -> result.success(out.getAbsolutePath()));
+                        } catch (Exception e) {
+                            runOnUiThread(() -> result.error("video", e.toString(), null));
+                        }
+                    }).start();
                 });
     }
 }

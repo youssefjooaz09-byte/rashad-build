@@ -10,6 +10,7 @@ import '../../theme/maab_theme.dart';
 import '../../theme/maab_widgets.dart';
 import 'player.dart';
 import 'reciter_picker.dart';
+import 'site_reciters_page.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/maab_states.dart';
 import 'egypt_reciters_screen.dart';
@@ -21,23 +22,28 @@ class RecitersScreen extends StatelessWidget {
   const RecitersScreen({super.key});
 
   @override
+  Widget build(BuildContext context) => const SiteRecitersPage();
+}
+
+/// «قوائمي» و«التنزيلات» مش في الموقع، فمش جزء من صفحة التلاوات؛ بقوا شاشة
+/// مستقلة بتتفتح من الإعدادات عشان الوظيفة ما تضيعش.
+class PlaylistsDownloadsScreen extends StatelessWidget {
+  const PlaylistsDownloadsScreen({super.key});
+
+  @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 2,
       child: Scaffold(
         appBar: MaabGreenAppBar(
-          title: 'القراء',
-          // الألوان جاية من MaabGreenAppBar نفسه (أبيض على الأخضر +
-          // مؤشّر ذهبي)، فمافيش داعي نكرّرها هنا.
-          bottom: TabBar(
-            tabs: const [
-              Tab(text: 'القراء'),
-              Tab(text: 'قوائمي'),
-              Tab(text: 'التنزيلات'),
-            ],
+          title: 'قوائمي والتنزيلات',
+          bottom: const TabBar(
+            tabs: [Tab(text: 'قوائمي'), Tab(text: 'التنزيلات')],
           ),
         ),
-        body: const TabBarView(children: [_RecitersTab(), _PlaylistsTab(), _DownloadsTab()]),
+        body: const TabBarView(
+          children: [_PlaylistsTab(), _DownloadsTab()],
+        ),
       ),
     );
   }
@@ -228,6 +234,7 @@ class _DownloadsTabState extends State<_DownloadsTab> {
   }
 }
 
+// ignore: unused_element
 class _RecitersTab extends StatefulWidget {
   const _RecitersTab();
 
@@ -237,6 +244,7 @@ class _RecitersTab extends StatefulWidget {
 
 const _favKey = 'favReciters';
 
+// ignore: unused_element
 class _RecitersScreenState extends State<_RecitersTab> {
   static const _cats = <String>['الكل', 'مصريون', 'مرتل', 'مجود'];
 

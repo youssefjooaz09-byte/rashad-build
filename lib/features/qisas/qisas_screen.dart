@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../core/app_state.dart';
 import '../../core/audio_tag.dart';
 import '../../data/qisas_repo.dart';
 import '../../features/quran/player.dart';
@@ -109,6 +110,10 @@ class _QisasAudioStoryScreenState extends State<QisasAudioStoryScreen> {
   bool _playing = false;
   bool _ready = false;
   String? _error;
+  double _speed = 1.0;
+  AppState? _state;
+  Timer? _saveTimer;
+  bool _restored = false;
 
   StreamSubscription<Duration>? _posSub;
   StreamSubscription<Duration?>? _durSub;
@@ -116,6 +121,51 @@ class _QisasAudioStoryScreenState extends State<QisasAudioStoryScreen> {
   StreamSubscription<int?>? _indexSub;
 
   QisasPart get _part => widget.story.parts[_index];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final st = AppScope.of(context);
+    if (identical(_state, st)) return;
+    _state = st;
+    _speed = st.qisasSpeed;
+  }
+
+  /// يرجّع الموضع اللي المستخدم سابه في نفس القصة، لو موجود.
+  Future<void> _restorePosition() async {
+    if (_restored) return;
+    _restored = true;
+    final pos = _state?.qisasPos;
+    if (pos == null || pos.story != widget.story.id) return;
+    final i = pos.part.clamp(0, widget.story.parts.length - 1);
+    if (i != _index) {
+      await _player.seek(Duration.zero, index: i);
+      if (mounted) setState(() => _index = i);
+    }
+    if (pos.second > 0) {
+      await _player.seek(Duration(seconds: pos.second));
+    }
+  }
+
+  /// الحفظ كل ٥ ثواني أثناء التشغيل، وعند تغيير الجزء، وعند الخروج.
+  void _scheduleSave() {
+    _saveTimer?.cancel();
+    _saveTimer = Timer.periodic(const Duration(seconds: 5), (_) => _save());
+  }
+
+  void _save() {
+    final st = _state;
+    if (st == null) return;
+    st.saveQisasPos(story: widget.story.id, part: _index, second: _pos.inSeconds);
+  }
+
+  Future<void> _setSpeed(double v) async {
+    setState(() => _speed = v);
+    try {
+      await _player.setSpeed(v);
+    } catch (_) {}
+    await _state?.setQisasSpeed(v);
+  }
 
   @override
   void initState() {
@@ -129,6 +179,7 @@ class _QisasAudioStoryScreenState extends State<QisasAudioStoryScreen> {
     _indexSub = _player.currentIndexStream.listen((i) {
       if (mounted && i != null && i != _index && i < widget.story.parts.length) {
         setState(() => _index = i);
+        _save();
       }
     });
     _stateSub = _player.playerStateStream.listen((s) {
@@ -148,6 +199,11 @@ class _QisasAudioStoryScreenState extends State<QisasAudioStoryScreen> {
     });
     try {
       await _player.setAudioSources(_sources, initialIndex: 0, initialPosition: Duration.zero);
+      try {
+        await _player.setSpeed(_speed);
+      } catch (_) {}
+      await _restorePosition();
+      _scheduleSave();
       if (mounted) setState(() => _ready = true);
     } catch (_) {
       if (mounted) {
@@ -182,6 +238,8 @@ class _QisasAudioStoryScreenState extends State<QisasAudioStoryScreen> {
 
   @override
   void dispose() {
+    _save();
+    _saveTimer?.cancel();
     _posSub?.cancel();
     _durSub?.cancel();
     _stateSub?.cancel();
@@ -238,6 +296,23 @@ class _QisasAudioStoryScreenState extends State<QisasAudioStoryScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('السرعة', style: theme.textTheme.bodySmall?.copyWith(color: p.muted)),
+                    const SizedBox(width: 8),
+                    for (final v in const [0.75, 1.0, 1.25, 1.5, 2.0])
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        child: ChoiceChip(
+                          label: Text('${v == 1.0 ? '1' : v}×'),
+                          selected: (_speed - v).abs() < 0.01,
+                          onSelected: (_) => _setSpeed(v),
+                        ),
+                      ),
+                  ],
+                ),
                 if (_error != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
@@ -261,10 +336,16 @@ class _QisasAudioStoryScreenState extends State<QisasAudioStoryScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
               children: [
-                Text(
-                  _part.text,
-                  style: TextStyle(fontFamily: 'Amiri', fontSize: 19, height: 2.0, color: p.text),
-                ),
+                if (_part.text.trim().isEmpty)
+                  Text(
+                    'نصّ الجزء ده لسه ما اتكتبش.',
+                    style: theme.textTheme.bodySmall?.copyWith(color: p.muted),
+                  )
+                else
+                  Text(
+                    _part.text,
+                    style: TextStyle(fontFamily: 'Amiri', fontSize: 19, height: 2.0, color: p.text),
+                  ),
                 const SizedBox(height: 18),
                 Text('بقية الأجزاء', style: theme.textTheme.labelLarge?.copyWith(color: p.muted)),
                 const SizedBox(height: 6),

@@ -8,6 +8,8 @@ import '../../core/clock.dart';
 import '../../core/format.dart';
 import '../../core/tabs.dart';
 import '../../data/daily.dart';
+import '../../data/quran_repo.dart';
+import '../../data/site_daily.dart';
 import '../../data/hijri.dart';
 import '../../data/models.dart';
 import '../../data/prayer_times.dart';
@@ -18,6 +20,8 @@ import '../more/all_sections_screen.dart';
 import '../quran/mushaf_reader_screen.dart';
 import '../settings/reminders_screen.dart';
 import '../worship/prayer_screen.dart';
+import 'site_hero.dart';
+import 'site_home_blocks.dart';
 
 /// الرئيسية — تحية، كارت الصلاة القادمة بالعدّاد ومواقيت الخمس، إجراءات سريعة،
 /// آية اليوم وحديث اليوم، ونقش ذهبي خفيف في الخلفية.
@@ -34,8 +38,15 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final p = MaabTheme.paletteOf(context);
-    final ayah = Daily.i.ayahOfDay();
-    final hadith = Daily.i.hadithOfDay();
+    // آية اليوم وحديث اليوم من مصدر الموقع نفسه (js/p22.js + nawawi-1.js).
+    final ref = SiteDaily.i.ayahRef();
+    final s = QuranRepo.i.surah(ref.surah);
+    final siteAyahText = s.ayahs[ref.ayah - 1].text;
+    final siteAyahSurah = s.name;
+    final siteAyahNumber = ref.ayah;
+    final h = SiteDaily.i.hadithOfDay();
+    final siteHadithText = h.text;
+    final siteHadithSource = '${SiteDaily.i.book} · حديث رقم ${ar(h.n)}';
 
     return Scaffold(
       backgroundColor: p.bg,
@@ -52,29 +63,49 @@ class HomeScreen extends StatelessWidget {
               // مساحة كافية لكارت «حديث اليوم» فوق الشريط السفلي العائم.
               // المسافة من ارتفاع الشريط نفسه + الـsafe area، مش رقم ثابت
               // بيتكسر على جهاز تاني أو لما الشريط يتغيّر.
-              padding: EdgeInsets.fromLTRB(
-                20,
-                8,
-                20,
-                MediaQuery.of(context).padding.bottom + MaabSize.navBar + 24,
+              padding: EdgeInsets.only(
+                bottom:
+                    MediaQuery.of(context).padding.bottom + MaabSize.navBar + 24,
               ),
               children: [
-                const _WordmarkBanner(),
-                const SizedBox(height: 10),
-                _NextPrayerCard(city: state.city),
+                const SiteHeader(),
                 const SizedBox(height: 14),
-                const _QuickActions(),
-                const SizedBox(height: 6),
-                MaabSectionHeader(title: 'آية اليوم'),
-                _AyahCard(
-                  text: ayah.ayah.text,
-                  surah: ayah.surah,
-                  ayahNumber: ayah.ayah.n,
+                const SiteHero(),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                  child: Column(
+                    children: [
+                      const SiteDlBox(),
+                      // الموقع بيرفع كارت الصلاة ٢٧px فوق كارت التطبيق
+                      // (margin:-46px مع مسافة عادية) — بنعمل نفس الإزاحة.
+                      Transform.translate(
+                        offset: const Offset(0, -27),
+                        child: SitePrayerCard(city: state.city),
+                      ),
+                      const SizedBox(height: 1),
+                      const SiteRamadanCard(),
+                      const SizedBox(height: 15),
+                      const SiteAllSectionsButton(),
+                      const SizedBox(height: 34),
+                      SiteAyahCard(
+                        text: siteAyahText,
+                        surah: siteAyahSurah,
+                        number: siteAyahNumber,
+                      ),
+                      const SizedBox(height: 9),
+                      SiteHadithCard(
+                        text: siteHadithText,
+                        source: siteHadithSource,
+                      ),
+                      const SizedBox(height: 40),
+                      const SiteQuickTiles(),
+                      const SizedBox(height: 40),
+                      const SiteReminderCard(),
+                      const SizedBox(height: 30),
+                      const SiteSections(),
+                    ],
+                  ),
                 ),
-                if (hadith != null) ...[
-                  MaabSectionHeader(title: 'حديث اليوم'),
-                  _HadithCard(hadith: hadith),
-                ],
               ],
             ),
           ),

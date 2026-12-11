@@ -614,12 +614,12 @@ class EgyptReciters extends ChangeNotifier {
 
   int get totalTracks => list.fold(0, (a, r) => a + r.tracks.length);
 
-  /// فلتر المحتوى: تلاوات قرآن بعنوان واضح بس.
+  /// كل مقطع له رابط بيتحمّل. مفيش فلتر على العنوان: كل اللي كان في النسخة
+  /// القديمة بيتنقل زي ما هو (بطلب صريح)، والفحص الفعلي للروابط هو اللي
+  /// بيقول إيه اللي بيشتغل.
   static bool _keep(Map<String, dynamic> t) {
-    // من غير بناء EgyptTrack: بناه مرتين لكل مقطع كان بيضاعف وقت الفك.
     final url = (t['url'] as String?) ?? '';
-    if (url.isEmpty) return false;
-    return EgyptTrack.isAllowedTitle((t['title'] as String?) ?? '');
+    return url.isNotEmpty;
   }
 
   static List<EgyptReciter> parse(String body) {

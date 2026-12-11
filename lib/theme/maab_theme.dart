@@ -10,29 +10,29 @@ import 'package:flutter/material.dart';
 class MaabColors {
   MaabColors._();
 
-  // الأخضر الغامق
-  static const green900 = Color(0xFF1C1D12); // أخضر غامق — خلفية الوضع الغامق
-  static const green800 = Color(0xFF2A2B1D); // أخضر غامق — سطح الوضع الغامق
-  static const green700 = Color(0xFF4B4A24); // الأخضر الأساسي (primary)
-  static const green600 = Color(0xFF4B4A24); // أخضر زمردي
+  // الكحلي (لوحة الموقع)
+  static const green900 = Color(0xFF0E1A2B); // كحلي غامق — خلفية الوضع الغامق (من الموقع)
+  static const green800 = Color(0xFF172B46); // كحلي — سطح الوضع الغامق
+  static const green700 = Color(0xFF172B46); // الأساسي (primary) — كحلي الموقع
+  static const green600 = Color(0xFF1E3554); // كحلي أفتح قليلًا
 
   // الذهبي
-  static const gold700 = Color(0xFF6E5000); // ذهبي داكن (نصّ على الأبيض)
-  static const gold600 = Color(0xFF6E5000); // ذهبي نصّي
-  static const gold500 = Color(0xFFC9A227); // ذهبي أساسي (للحدود والأيقونات)
-  static const gold400 = Color(0xFFE8C46A); // ذهبي فاتح (نصّ على الأخضر)
-  static const gold200 = Color(0xFFF5E7C4); // ذهبي باهت (خلفية أيقونة)
-  static const copper = Color(0xFF8A5A2B); // نحاسي — لوحة «زيتوني ونحاسي»
+  static const gold700 = Color(0xFF172B46); // نصّ الذهبي في الوضع الفاتح = كحلي الموقع (زي body.light a)
+  static const gold600 = Color(0xFF172B46); // نفس السبب
+  static const gold500 = Color(0xFFC5A66A); // ذهبي أساسي (للحدود والأيقونات)
+  static const gold400 = Color(0xFFDDC99D); // ذهبي فاتح (نصّ على الأخضر)
+  static const gold200 = Color(0xFFEFE3C8); // ذهبي باهت (خلفية أيقونة)
+  static const copper = Color(0xFFB08A5A); // نحاسي — نحاسي الموقع
 
   // المحايدات
-  static const ivory = Color(0xFFFAF6E9); // كريمي — خلفية الشاشة الفاتحة
+  static const ivory = Color(0xFFF5F0E6); // كريمي الموقع — خلفية الشاشة الفاتحة
   static const paper = Color(0xFFFFFFFF); // ورقي — سطح البطاقة
-  static const line = Color(0xFFE8E0C6); // الحدود
-  static const lineStrong = Color(0xFFDCD2B8);
-  static const ink = Color(0xFF262417); // نصّ أساسي — حبر أخضر غامق
-  static const ink2 = Color(0xFF56503A); // نصّ ثانوي
-  static const muted = Color(0xFF5A6B5E); // نصّ خافت
-  static const onGreen = Color(0xFFF6F1DF); // نصّ كريمي على الأخضر الغامق
+  static const line = Color(0xFFE7E0D3); // الحدود
+  static const lineStrong = Color(0xFFD8CFBD);
+  static const ink = Color(0xFF263449); // نصّ أساسي — كحلي الموقع
+  static const ink2 = Color(0xFF3A4A61); // نصّ ثانوي
+  static const muted = Color(0xFF555E6A); // نصّ خافت — أغمق قليلًا من #77808C بتاع الموقع عشان يعدّي 4.5:1 على الكريمي والـcardb
+  static const onGreen = Color(0xFFF5F0E6); // نصّ كريمي على الكحلي
 
   // الدلالات
   static const ok = Color(0xFF1E6B52);
@@ -89,10 +89,25 @@ class MaabFonts {
   /// U+06DF وU+06ED كقرص أسود كبير بدل الحركة الصغيرة، فمش صالح للصفحة.
   static const mushaf = 'QuranMushaf';
   MaabFonts._();
-  static const ui = 'PlexArabic';
+  static const ui = 'Tajawal'; // خطّ الموقع للنصّ (body{font-family:'Tajawal','Cairo'})
   static const scripture = 'Amiri';
+
+  /// عناوين وأزرار الموقع: Alexandria (الموقع بيستخدمها في h1..h4 و.btn)
+  static const heading = 'Alexandria';
   static const brand = 'ArefRuqaa';
   static const icons = 'MaterialSymbolsOutlined';
+}
+
+/// إعدادات نص الموقع اللي بتتغيّر من صفحة الإعدادات: خط النص وتباعد الأسطر.
+/// القيم دي بتتحط من AppState وقت التحميل، والثيم بيتبني عليها.
+class MaabTextPrefs {
+  MaabTextPrefs._();
+  /// خط النص القرآني (القرآن والأحاديث والقصص). الافتراضي أميري.
+  static String family = MaabFonts.scripture;
+  /// خط بقية نص الموقع. null = خط الموقع الافتراضي (Tajawal).
+  static String? bodyFamily;
+  /// تباعد الأسطر: ١ = الافتراضي، أقل = ضيّق، أكبر = واسع.
+  static double lineScale = 1.0;
 }
 
 class MaabText {
@@ -105,27 +120,31 @@ class MaabText {
   /// «رشاد» في الشعار
   static const wordmark = TextStyle(
     fontFamily: MaabFonts.brand,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 34,
     height: 1.0,
   );
 
   /// عنوان القسم الكبير داخل الشاشة (22/600)
   static const h1 = TextStyle(
-    fontFamily: MaabFonts.ui,
+    fontFamily: MaabFonts.heading,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 22,
     fontWeight: FontWeight.w600,
   );
 
   /// عنوان شريط التطبيق (19/600)
   static const screenTitle = TextStyle(
-    fontFamily: MaabFonts.ui,
+    fontFamily: MaabFonts.heading,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 19,
     fontWeight: FontWeight.w600,
   );
 
   /// عنوان بطاقة كبيرة (16.5/600)
   static const cardTitle = TextStyle(
-    fontFamily: MaabFonts.ui,
+    fontFamily: MaabFonts.heading,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 16.5,
     fontWeight: FontWeight.w600,
     height: 1.35,
@@ -133,7 +152,8 @@ class MaabText {
 
   /// عنوان صغير / صفّ قائمة (13.5/600)
   static const smallTitle = TextStyle(
-    fontFamily: MaabFonts.ui,
+    fontFamily: MaabFonts.heading,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 13.5,
     fontWeight: FontWeight.w600,
     height: 1.4,
@@ -142,6 +162,7 @@ class MaabText {
   /// نصّ واجهة (12.5/500)
   static const body = TextStyle(
     fontFamily: MaabFonts.ui,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 12.5,
     fontWeight: FontWeight.w500,
     height: 1.6,
@@ -150,6 +171,7 @@ class MaabText {
   /// تسمية (11/500)
   static const label = TextStyle(
     fontFamily: MaabFonts.ui,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 11,
     fontWeight: FontWeight.w500,
     height: 1.5,
@@ -158,6 +180,7 @@ class MaabText {
   /// دقيق (9.5/500)
   static const micro = TextStyle(
     fontFamily: MaabFonts.ui,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 9.5,
     fontWeight: FontWeight.w500,
     height: 1.5,
@@ -166,6 +189,7 @@ class MaabText {
   /// نصّ قرآني (Amiri 15.5 / 1.95)
   static const quran = TextStyle(
     fontFamily: MaabFonts.scripture,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 15.5,
     height: 1.95,
   );
@@ -173,6 +197,7 @@ class MaabText {
   /// حديث أو دعاء (Amiri 13 / 1.85)
   static const hadith = TextStyle(
     fontFamily: MaabFonts.scripture,
+    fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
     fontSize: 13,
     height: 1.85,
   );
@@ -292,15 +317,17 @@ class MaabPalette {
     brightness: Brightness.light,
     bg: MaabColors.ivory,
     surface: MaabColors.paper,
-    surfaceAlt: Color(0xFFEFE7CE),
+    surfaceAlt: Color(0xFFE7E0D3),
     text: MaabColors.ink,
     text2: MaabColors.ink2,
     primary: MaabColors.green700,
     // أغمق من MaabColors.muted (‏#7C899B كان 3.3:1 على العاجي، أقل من 4.5)
     muted: MaabColors.muted,
     gold: MaabColors.gold500,
-    // أغمق من gold700 (‏#8A6A2F كان 4.3:1 على surfaceAlt، أقل من 4.5)
-    goldInk: Color(0xFF6E5000),
+    // الموقع بيستخدم الذهبي للنصّ على الأسطح الغامقة بس؛ في الوضع الفاتح
+    // بيلجأ للكحلي: body.light a{color:#172B46} و h2.sec{color:var(--purple)}
+    // و--purple في light.css = #172B46. فده لون الموقع، مش لون من عندي.
+    goldInk: Color(0xFF172B46),
     border: MaabColors.line,
     onGreen: MaabColors.onGreen,
     ok: MaabColors.ok,
@@ -313,7 +340,7 @@ class MaabPalette {
     surface: MaabColors.green800,
     // green700 مش سطح للنصّ في الوضع الغامق: النصّ عليه كان بينزل لـ٣.٥–٣.٩:١.
     // أي سطح شايل نصّ بيقعد على green800، وgreen700 يفضل للأيقونات والحدود.
-    surfaceAlt: Color(0xFF3D3E2A),
+    surfaceAlt: Color(0xFF1E3554),
     text: MaabColors.onGreen,
     text2: Color(0xFFC2BFA6),
     // primary كان مساوي لـsurfaceAlt (٣د٣ﻫ٢أ) فالكارت الأساسي ما كانش له أي
@@ -321,7 +348,7 @@ class MaabPalette {
     primary: MaabColors.green700,
     muted: Color(0xFFCFDCD2),
     gold: MaabColors.gold500,
-    goldInk: Color(0xFFE8C46A),
+    goldInk: Color(0xFFDDC99D),
     // والحدود كانت هي نفس السطح (١.٠٠:١ يعني مش باينة)؛ بقيت أفتح:
     // ٢.٦١:١ على surface و١.٩٩:١ على surfaceAlt.
     border: Color(0xFF6A6B4A),
@@ -357,10 +384,12 @@ class MaabTheme {
       double height = 1.55,
     }) =>
         TextStyle(
-          fontFamily: family ?? MaabFonts.ui,
+          fontFamily: family == MaabFonts.scripture
+              ? MaabTextPrefs.family
+              : (family ?? MaabTextPrefs.bodyFamily ?? MaabFonts.ui),
           fontSize: size,
           fontWeight: w,
-          height: height,
+          height: height * MaabTextPrefs.lineScale,
           color: color ?? p.text,
         );
     return TextTheme(
@@ -416,6 +445,7 @@ class MaabTheme {
       useMaterial3: true,
       brightness: p.brightness,
       fontFamily: MaabFonts.ui,
+      fontFamilyFallback: const ['Amiri', 'QuranMushaf'],
       colorScheme: scheme,
       scaffoldBackgroundColor: p.bg,
       canvasColor: p.bg,

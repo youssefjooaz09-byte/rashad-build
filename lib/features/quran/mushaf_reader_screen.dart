@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../core/app_state.dart';
 import '../../core/format.dart';
@@ -6,6 +8,7 @@ import '../../data/models.dart';
 import '../../data/quran_repo.dart';
 import '../../data/reciters_repo.dart';
 import '../../theme/app_theme.dart';
+import '../../core/keep_awake.dart';
 import '../../theme/maab_theme.dart';
 import 'ayah_player_screen.dart';
 import 'mushaf_page.dart';
@@ -48,6 +51,7 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
   @override
   void initState() {
     super.initState();
+    applyKeepAwake();
     // صفحات المصحف بتتحمّل عند أول استخدام، مش في الإقلاع.
     if (!MushafData.i.loaded) {
       MushafData.i.load().then((_) {
@@ -96,6 +100,7 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
 
   @override
   void dispose() {
+    WakelockPlus.disable();
     nowPlayingAyah.removeListener(_onPlaying);
     _savePosition(_page);
     _pc?.dispose();
@@ -705,4 +710,5 @@ class _PlayButton extends StatelessWidget {
       ),
     );
   }
+
 }

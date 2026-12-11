@@ -185,10 +185,26 @@ class HekayaScreen extends StatelessWidget {
         children: [
           Text(hekaya.sum, style: theme.textTheme.bodyMedium?.copyWith(color: p.goldInk, height: 1.9)),
           const SizedBox(height: 14),
-          ...hekaya.body.map((para) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(para, textAlign: TextAlign.justify, style: theme.textTheme.bodyMedium?.copyWith(height: 1.95)),
-              )),
+          // الموقع بيعرض عناوين المشاهد كعناوين، والنص عندنا مخزّن بعلامة
+          // «## » قبل العنوان — بنشيل العلامة ونعرضه عنوانًا زي الموقع.
+          ...hekaya.body.map((para) {
+            final isHead = para.startsWith('## ');
+            final text = isHead ? para.substring(3) : para;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(
+                text,
+                textAlign: isHead ? TextAlign.start : TextAlign.justify,
+                style: isHead
+                    ? theme.textTheme.titleSmall?.copyWith(
+                        color: p.goldInk,
+                        fontWeight: FontWeight.w700,
+                        height: 1.6,
+                      )
+                    : theme.textTheme.bodyMedium?.copyWith(height: 1.95),
+              ),
+            );
+          }),
         ],
       ),
     );

@@ -10,14 +10,15 @@ import 'core/reminders.dart';
 import 'core/tabs.dart';
 import 'core/updater.dart';
 import 'features/home/home_screen.dart';
-import 'features/library/library_screen.dart';
+import 'features/more/all_sections_screen.dart';
+import 'features/quran/reciters_screen.dart';
 import 'features/quran/quran_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/worship/adhkar_screen.dart';
 import 'theme/maab_widgets.dart';
 import 'theme/maab_theme.dart';
 
-/// الهيكل: خمس وجهات سفلية (الرئيسية، القرآن، الأذكار، المكتبة، الإعدادات)
+/// الهيكل: خمس وجهات سفلية زي الموقع (الرئيسية، القرآن، الأذكار، التلاوات، المزيد)
 /// وكل قسم قديم لسه متاح من شاشة «جميع الأقسام» أو من المكتبة.
 class Shell extends StatefulWidget {
   const Shell({super.key});
@@ -135,16 +136,16 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     HomeScreen(),
     QuranScreen(),
     AdhkarScreen(),
-    LibraryScreen(),
-    SettingsScreen(),
+    RecitersScreen(),
+    AllSectionsScreen(),
   ];
 
-  static const _dests = <({IconData icon, String label})>[
-    (icon: Symbols.home, label: 'الرئيسية'),
-    (icon: Symbols.menu_book, label: 'القرآن'),
-    (icon: Symbols.spa, label: 'العبادة'),
-    (icon: Symbols.local_library, label: 'المكتبة'),
-    (icon: Symbols.settings, label: 'الإعدادات'),
+  static const _dests = <({IconData icon, String label, String? asset, String? emoji})>[
+    (icon: Symbols.home, label: 'الرئيسية', asset: 'assets/img/nav_home.png', emoji: null),
+    (icon: Symbols.menu_book, label: 'القرآن', asset: 'assets/img/nav_quran.png', emoji: null),
+    (icon: Symbols.spa, label: 'الأذكار', asset: 'assets/img/nav_adhkar.png', emoji: null),
+    (icon: Symbols.headphones, label: 'التلاوات', asset: 'assets/img/nav_reciters.png', emoji: null),
+    (icon: Symbols.grid_view, label: 'المزيد', asset: 'assets/img/nav_more.png', emoji: null),
   ];
 
   @override
@@ -188,6 +189,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
             for (var i = 0; i < _dests.length; i++)
               MaabNavItem(
                 icon: _dests[i].icon,
+                asset: _dests[i].asset,
+                emoji: _dests[i].emoji,
                 label: _dests[i].label,
                 selected: _index == i,
                 onTap: () => _goTab(i),
