@@ -322,6 +322,24 @@ final class VideoMaker {
         }
     }
 
+    /** تقدير الطول من غير ترميز: بيفتح الملف ويقرأ طول المسار الصوتي. */
+    static long probeAudioUs(String path) {
+        android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
+        try {
+            r.setDataSource(path);
+            String ms = r.extractMetadata(
+                    android.media.MediaMetadataRetriever.METADATA_KEY_DURATION);
+            return ms == null ? 0L : Long.parseLong(ms) * 1000L;
+        } catch (Exception e) {
+            return 0L;
+        } finally {
+            try {
+                r.release();
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
     /** تبليغ تقدّم الإنشاء للواجهة. */
     interface Progress {
         void onProgress(float fraction, long totalUs);
