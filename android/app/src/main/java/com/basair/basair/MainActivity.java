@@ -177,8 +177,9 @@ public class MainActivity extends AudioServiceActivity {
                                         videoChannel.invokeMethod("progress", m);
                                     }));
                             runOnUiThread(() -> result.success(out.getAbsolutePath()));
-                        } catch (Exception e) {
-                            runOnUiThread(() -> result.error("video", e.toString(), null));
+                        } catch (Throwable e) {
+                            final String msg = e.getClass().getSimpleName() + ": " + e.getMessage();
+                            runOnUiThread(() -> result.error("video", msg, null));
                         }
                     }).start();
                 });

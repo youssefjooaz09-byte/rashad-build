@@ -2,6 +2,7 @@ package com.basair.basair;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.media.Image;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
@@ -58,8 +59,18 @@ final class VideoMaker {
                        float sceneOpacity, String credit,
                        String audioPath, long audioStartUs,
                        Progress progress) throws Exception {
-        File dir = ctx.getExternalFilesDir(null);
+        // ١) مكان الحفظ: مجلد التطبيق الخاص على التخزين الخارجي (مفيش صلاحية
+        // مطلوبة على أندرويد ١١+ لأنه مساحة التطبيق نفسه)، وبعده مساحة داخلية.
+        File dir = null;
+        try {
+            dir = ctx.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES);
+        } catch (Exception ignored) {
+        }
+        if (dir == null) dir = ctx.getFilesDir();
         if (dir == null) dir = ctx.getCacheDir();
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IllegalStateException("ما قدرتش أعمل مجلد الحفظ: " + dir);
+        }
         File out = new File(dir, "rashad-" + System.currentTimeMillis() + ".mp4");
         if (out.exists() && !out.delete()) {
             throw new IllegalStateException("مش قادر أستبدل الملف القديم: " + out);
@@ -73,16 +84,20 @@ final class VideoMaker {
             }
         }
 
-        // الصوت الأول: طول الفيديو بيتبع طول التلاوة (بحد أقصى دقيقتين)،
-        // وإلا الفيديو الصامت ٦ ثواني.
+        // ٢) الصوت الأول (عيّناته صغيرة: AAC ١٢٨ ك.ب/ث) عشان نعرف صيغته قبل
+        // ما نبدأ نكتب، والـmuxer لازم ياخد كل المسارات قبل start().
         List<Sample> audioSamples = new ArrayList<>();
         MediaFormat audioFormat = null;
         long durationUs = SECONDS * 1_000_000L;
         if (audioPath != null && !audioPath.isEmpty()) {
-            audioFormat = encodeAudio(audioPath, MAX_AUDIO_US, audioSamples, audioStartUs);
+            try {
+                audioFormat = encodeAudio(audioPath, MAX_AUDIO_US, audioSamples, audioStartUs);
+            } catch (Exception e) {
+                throw new IllegalStateException("الصوت: " + e.getMessage(), e);
+            }
             long last = 0;
             for (Sample s : audioSamples) last = Math.max(last, s.ptsUs);
-            if (last > 200_000) durationUs = Math.min(last + 100_000, MAX_AUDIO_US);
+            if (last > 200_000) durationUs = last + 100_000;
             List<Sample> keep = new ArrayList<>();
             for (Sample s : audioSamples) {
                 if (s.ptsUs < durationUs) keep.add(s);
@@ -90,31 +105,151 @@ final class VideoMaker {
             audioSamples = keep;
         }
 
-        if (progress != null) progress.onProgress(0.05f, durationUs);
+        // ٣) الفيديو: نرسم كل إطار في Bitmap ونغذّي المُرمِّز بYUV420 مباشرة
+        // (ByteBuffer). الطريقة القديمة كانت بترسم على Surface المُرمِّز نفسه،
+        // وده مش مدعوم على أجهزة كتير — وده اللي كان بيوقف الإنشاء على الموبايل.
+        MediaFormat videoFormat = MediaFormat.createVideoFormat("video/avc", width, height);
+        videoFormat.setInteger(MediaFormat.KEY_COLOR_FORMAT,
+                MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible);
+        videoFormat.setInteger(MediaFormat.KEY_BIT_RATE, 6_000_000);
+        videoFormat.setInteger(MediaFormat.KEY_FRAME_RATE, FPS);
+        videoFormat.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1);
 
-        List<Sample> videoSamples = new ArrayList<>();
-        MediaFormat videoFormat = encodeVideo(width, height, text, fontScale, color,
-                goldFrame, effect, header, scene, sceneOpacity, credit, durationUs,
-                videoSamples, progress);
-
-        MediaMuxer muxer = new MediaMuxer(out.getAbsolutePath(),
-                MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
-        boolean started = false;
+        MediaCodec codec;
         try {
-            int vTrack = muxer.addTrack(videoFormat);
-            int aTrack = -1;
-            if (audioFormat != null) aTrack = muxer.addTrack(audioFormat);
-            muxer.start();
-            started = true;
-            writeSamples(muxer, vTrack, videoSamples);
+            codec = MediaCodec.createEncoderByType("video/avc");
+            codec.configure(videoFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+            codec.start();
+        } catch (Exception e) {
+            throw new IllegalStateException("ترميز الفيديو (تهيئة): " + e.getMessage(), e);
+        }
+
+        MediaMuxer muxer = null;
+        boolean started = false;
+        int vTrack = -1;
+        int aTrack = -1;
+        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        Bitmap frame = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(frame);
+        int[] argb = new int[width * height];
+        byte[] yuv = new byte[width * height * 3 / 2];
+        final int total = Math.max(FPS, (int) (durationUs * FPS / 1_000_000L));
+        final long frameUs = 1_000_000L / FPS;
+        List<Sample> pending = new ArrayList<>();
+
+        try {
+            muxer = new MediaMuxer(out.getAbsolutePath(),
+                    MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
+            for (int i = 0; i < total; i++) {
+                drawFrame(canvas, width, height, text, fontScale, color, goldFrame,
+                        effect, header, i / (float) total, scene, sceneOpacity, credit);
+                frame.getPixels(argb, 0, width, 0, 0, width, height);
+                rgbToYuv420(argb, yuv, width, height);
+
+                int inIndex;
+                try {
+                    inIndex = codec.dequeueInputBuffer(20_000);
+                } catch (Exception e) {
+                    throw new IllegalStateException("ترميز الفيديو (طلب مدخل): " + e.getMessage(), e);
+                }
+                if (inIndex >= 0) {
+                    Image img = codec.getInputImage(inIndex);
+                    if (img == null) {
+                        ByteBuffer buf = codec.getInputBuffer(inIndex);
+                        if (buf == null) throw new IllegalStateException("ترميز الفيديو: مفيش مدخل");
+                        buf.clear();
+                        buf.put(yuv);
+                        codec.queueInputBuffer(inIndex, 0, yuv.length, i * frameUs, 0);
+                    } else {
+                        fillImage(img, yuv, width, height);
+                        codec.queueInputBuffer(inIndex, 0, width * height * 3 / 2,
+                                i * frameUs, 0);
+                    }
+                }
+
+                // اسحب المخرجات. أول ما الصيغة تبان: نضيف المسارين ونبدأ الـmuxer.
+                while (true) {
+                    int status = codec.dequeueOutputBuffer(info, 0);
+                    if (status == MediaCodec.INFO_TRY_AGAIN_LATER) break;
+                    if (status == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                        if (!started) {
+                            vTrack = muxer.addTrack(codec.getOutputFormat());
+                            if (audioFormat != null) aTrack = muxer.addTrack(audioFormat);
+                            muxer.start();
+                            started = true;
+                            for (Sample s : pending) writeSample(muxer, vTrack, s);
+                            pending.clear();
+                        }
+                        continue;
+                    }
+                    if (status < 0) continue;
+                    ByteBuffer ob = codec.getOutputBuffer(status);
+                    if (ob != null && info.size > 0) {
+                        byte[] data = new byte[info.size];
+                        ob.position(info.offset);
+                        ob.limit(info.offset + info.size);
+                        ob.get(data);
+                        Sample s = new Sample(data, info.presentationTimeUs, info.flags);
+                        if (started) {
+                            writeSample(muxer, vTrack, s);
+                        } else {
+                            pending.add(s);
+                        }
+                    }
+                    codec.releaseOutputBuffer(status, false);
+                }
+                if (progress != null && (i % 12 == 0 || i == total - 1)) {
+                    progress.onProgress(0.05f + 0.90f * (i / (float) total), durationUs);
+                }
+            }
+
+            // ٤) نهاية الإدخال وباقي المخرجات.
+            codec.signalEndOfInputStream();
+            boolean eos = false;
+            while (!eos) {
+                int status = codec.dequeueOutputBuffer(info, 10_000);
+                if (status == MediaCodec.INFO_TRY_AGAIN_LATER) continue;
+                if (status == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    if (!started) {
+                        vTrack = muxer.addTrack(codec.getOutputFormat());
+                        if (audioFormat != null) aTrack = muxer.addTrack(audioFormat);
+                        muxer.start();
+                        started = true;
+                        for (Sample s : pending) writeSample(muxer, vTrack, s);
+                        pending.clear();
+                    }
+                    continue;
+                }
+                if (status < 0) continue;
+                ByteBuffer ob = codec.getOutputBuffer(status);
+                if (ob != null && info.size > 0) {
+                    byte[] data = new byte[info.size];
+                    ob.position(info.offset);
+                    ob.limit(info.offset + info.size);
+                    ob.get(data);
+                    if (started) writeSample(muxer, vTrack, new Sample(data, info.presentationTimeUs, info.flags));
+                }
+                codec.releaseOutputBuffer(status, false);
+                if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) eos = true;
+            }
+
+            if (!started) throw new IllegalStateException("ترميز الفيديو: المُرمِّز ما رجّعش أي إطار");
             if (aTrack >= 0) writeSamples(muxer, aTrack, audioSamples);
         } finally {
             try {
-                if (started) muxer.stop();
+                codec.stop();
             } catch (Exception ignored) {
             }
-            muxer.release();
+            codec.release();
+            frame.recycle();
             if (scene != null) scene.recycle();
+            if (muxer != null) {
+                try {
+                    if (started) muxer.stop();
+                } catch (Exception ignored) {
+                }
+                muxer.release();
+            }
         }
         if (out.length() < 1024) {
             throw new IllegalStateException("الملف طلع فاضي — الترميز فشل");
@@ -122,20 +257,67 @@ final class VideoMaker {
         return out;
     }
 
-    /** تقدير الطول من غير ترميز: بيفتح الملف ويقرأ طول المسار الصوتي. */
-    static long probeAudioUs(String path) {
-        android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
-        try {
-            r.setDataSource(path);
-            String ms = r.extractMetadata(
-                    android.media.MediaMetadataRetriever.METADATA_KEY_DURATION);
-            return ms == null ? 0L : Long.parseLong(ms) * 1000L;
-        } catch (Exception e) {
-            return 0L;
-        } finally {
-            try {
-                r.release();
-            } catch (Exception ignored) {
+    private static void writeSample(MediaMuxer muxer, int track, Sample s) {
+        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        info.set(0, s.data.length, s.ptsUs, s.flags);
+        muxer.writeSampleData(track, ByteBuffer.wrap(s.data), info);
+    }
+
+    /** يكتب YUV420 في مستويات الصورة اللي المُرمِّز بيدّيها (باحترام strides). */
+    private static void fillImage(Image img, byte[] yuv, int w, int h) {
+        Image.Plane[] planes = img.getPlanes();
+        int cw = (w + 1) / 2;
+        int ch = (h + 1) / 2;
+        // Y
+        Image.Plane py = planes[0];
+        ByteBuffer by = py.getBuffer();
+        int yRow = py.getRowStride();
+        int yPix = py.getPixelStride();
+        for (int y = 0; y < h; y++) {
+            int src = y * w;
+            int dst = y * yRow;
+            for (int x = 0; x < w; x++) {
+                by.put(dst + x * yPix, yuv[src + x]);
+            }
+        }
+        // U/V
+        int uOff = w * h;
+        int vOff = uOff + cw * ch;
+        Image.Plane pu = planes[1];
+        Image.Plane pv = planes[2];
+        ByteBuffer bu = pu.getBuffer();
+        ByteBuffer bv = pv.getBuffer();
+        for (int y = 0; y < ch; y++) {
+            for (int x = 0; x < cw; x++) {
+                bu.put(y * pu.getRowStride() + x * pu.getPixelStride(),
+                        yuv[uOff + y * cw + x]);
+                bv.put(y * pv.getRowStride() + x * pv.getPixelStride(),
+                        yuv[vOff + y * cw + x]);
+            }
+        }
+    }
+
+    /** ARGB → YUV420 (BT.601، النطاق الكامل اللي مُرمِّزات أندرويد بتقبله). */
+    private static void rgbToYuv420(int[] argb, byte[] yuv, int w, int h) {
+        final int frames = w * h;
+        int uOff = frames;
+        int vOff = frames + (w / 2) * (h / 2);
+        int ui = uOff;
+        int vi = vOff;
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                int c = argb[y * w + x];
+                int r = (c >> 16) & 0xFF;
+                int g = (c >> 8) & 0xFF;
+                int b = c & 0xFF;
+                int yy = ((66 * r + 129 * g + 25 * b + 128) >> 8) + 16;
+                yuv[y * w + x] = (byte) (yy < 0 ? 0 : (yy > 255 ? 255 : yy));
+                if ((y & 1) == 0 && (x & 1) == 0) {
+                    int u = ((-38 * r - 74 * g + 112 * b + 128) >> 8) + 128;
+                    int v = ((112 * r - 94 * g - 18 * b + 128) >> 8) + 128;
+                    if (ui < yuv.length) yuv[ui++] = (byte) (u < 0 ? 0 : (u > 255 ? 255 : u));
+                    if (vi < yuv.length) yuv[vi++] = (byte) (v < 0 ? 0 : (v > 255 ? 255 : v));
+                }
             }
         }
     }
@@ -145,94 +327,7 @@ final class VideoMaker {
         void onProgress(float fraction, long totalUs);
     }
 
-    private static void writeSamples(MediaMuxer muxer, int track, List<Sample> samples) {
-        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
-        for (Sample s : samples) {
-            info.set(0, s.data.length, s.ptsUs, s.flags);
-            ByteBuffer buf = ByteBuffer.wrap(s.data);
-            muxer.writeSampleData(track, buf, info);
-        }
-    }
-
-    private static MediaFormat encodeVideo(int width, int height, String text, float fontScale,
-                                           int color, boolean goldFrame, int effect,
-                                           String header, Bitmap scene, float sceneOpacity,
-                                           String credit, long durationUs,
-                                           List<Sample> out, Progress progress)
-            throws Exception {
-        MediaFormat format = MediaFormat.createVideoFormat("video/avc", width, height);
-        format.setInteger(MediaFormat.KEY_COLOR_FORMAT,
-                MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
-        format.setInteger(MediaFormat.KEY_BIT_RATE, 6_000_000);
-        format.setInteger(MediaFormat.KEY_FRAME_RATE, FPS);
-        format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1);
-
-        MediaCodec codec = MediaCodec.createEncoderByType("video/avc");
-        Surface surface = null;
-        MediaFormat outFormat = null;
-        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
-        try {
-            codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
-            surface = codec.createInputSurface();
-            codec.start();
-
-            final int total = Math.max(FPS, (int) (durationUs * FPS / 1_000_000L));
-            Canvas canvas = surface.lockCanvas(null);
-            for (int i = 0; i < total; i++) {
-                drawFrame(canvas, width, height, text, fontScale, color, goldFrame,
-                        effect, header, i / (float) total, scene, sceneOpacity, credit);
-                surface.unlockCanvasAndPost(canvas);
-                if (i < total - 1) canvas = surface.lockCanvas(null);
-                outFormat = drain(codec, info, out, outFormat, false);
-                if (progress != null && (i % 12 == 0 || i == total - 1)) {
-                    progress.onProgress(0.05f + 0.90f * (i / (float) total), durationUs);
-                }
-            }
-            codec.signalEndOfInputStream();
-            boolean eos = false;
-            while (!eos) {
-                int before = out.size();
-                outFormat = drain(codec, info, out, outFormat, true);
-                if (out.size() == before) {
-                    // ممكن يكون خلص من غير عيّنة جديدة
-                    int status = codec.dequeueOutputBuffer(info, 10_000);
-                    if (status == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                        outFormat = codec.getOutputFormat();
-                    } else if (status >= 0) {
-                        collect(codec, status, info, out);
-                        if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) eos = true;
-                    }
-                } else if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
-                    eos = true;
-                }
-            }
-        } finally {
-            try {
-                codec.stop();
-            } catch (Exception ignored) {
-            }
-            codec.release();
-            if (surface != null) surface.release();
-        }
-        if (outFormat == null) throw new IllegalStateException("ترميز الفيديو ما رجّعش إعدادات");
-        return outFormat;
-    }
-
-    private static MediaFormat drain(MediaCodec codec, MediaCodec.BufferInfo info,
-                                     List<Sample> out, MediaFormat current, boolean blocking) {
-        MediaFormat fmt = current;
-        while (true) {
-            int status = codec.dequeueOutputBuffer(info, blocking ? 10_000 : 0);
-            if (status == MediaCodec.INFO_TRY_AGAIN_LATER) return fmt;
-            if (status == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                fmt = codec.getOutputFormat();
-                continue;
-            }
-            if (status < 0) continue;
-            collect(codec, status, info, out);
-        }
-    }
-
+    /** يسحب عيّنة من المُرمِّز ويضيفها للقائمة. */
     private static void collect(MediaCodec codec, int index, MediaCodec.BufferInfo info,
                                 List<Sample> out) {
         ByteBuffer buf = codec.getOutputBuffer(index);
@@ -244,6 +339,15 @@ final class VideoMaker {
             out.add(new Sample(data, info.presentationTimeUs, info.flags));
         }
         codec.releaseOutputBuffer(index, false);
+    }
+
+    private static void writeSamples(MediaMuxer muxer, int track, List<Sample> samples) {
+        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        for (Sample s : samples) {
+            info.set(0, s.data.length, s.ptsUs, s.flags);
+            ByteBuffer buf = ByteBuffer.wrap(s.data);
+            muxer.writeSampleData(track, buf, info);
+        }
     }
 
     /**
