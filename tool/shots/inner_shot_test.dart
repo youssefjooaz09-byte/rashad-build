@@ -9,12 +9,16 @@ import 'package:basair/core/app_state.dart';
 import 'package:basair/data/egypt_reciters.dart';
 import 'package:basair/data/adhkar_repo.dart';
 import 'package:basair/data/content.dart';
+import 'package:basair/data/qisas_repo.dart';
 import 'package:basair/data/quran_repo.dart';
 import 'package:basair/data/reciters_repo.dart';
 import 'package:basair/data/site_daily.dart';
 import 'package:basair/features/content/search_screen.dart';
 import 'package:basair/features/hadith/hadith_screen.dart';
 import 'package:basair/features/more/all_sections_screen.dart';
+import 'package:basair/features/content/favourites_screen.dart';
+import 'package:basair/features/content/fiqh_screen.dart';
+import 'package:basair/features/qisas/qisas_kitab_screen.dart';
 import 'package:basair/features/qisas/qisas_screen.dart';
 import 'package:basair/features/worship/prayer_screen.dart';
 import 'package:basair/features/library/library_screen.dart';
@@ -66,6 +70,8 @@ void main() {
     await EgyptReciters.i.load();
     await ContentRepo.i.load();
     await AdhkarRepo.i.load();
+    QisasRepo.allowRemote = false;
+    await QisasRepo.i.load();
     await _loadFonts();
     // path_provider مش موجود في بيئة الاختبار — نرجّع مسار مؤقت.
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -106,6 +112,21 @@ void main() {
     testWidgets('الحديث $tag', (t) => shot(t, 'hadith_$tag', dark, const HadithScreen()));
     testWidgets('المواقيت $tag', (t) => shot(t, 'salah_$tag', dark, const PrayerScreen()));
     testWidgets('الأقسام $tag', (t) => shot(t, 'sections_$tag', dark, const AllSectionsScreen()));
+    testWidgets('الحكايات $tag', (t) => shot(t, 'stories_$tag', dark, const QisasAudioScreen()));
+    testWidgets('الأنبياء $tag', (t) => shot(t, 'prophets_$tag', dark, const QisasKitabScreen()));
+    testWidgets('الفقه $tag', (t) => shot(t, 'fiqh_$tag', dark, const FiqhScreen(
+        title: 'فقه العبادات',
+        needles: ['الطهارة', 'الصلاة', 'الصوم', 'الزكاة', 'الحج والعمرة', 'العبادات'])));
+    testWidgets('المفضلة $tag', (t) async {
+      SharedPreferences.setMockInitialValues({
+        'favSurahs': ['1', '18', '36', '55', '67', '112'],
+      });
+      await shot(t, 'favourites_$tag', dark, const FavouritesScreen());
+    });
+    testWidgets('المفضلة فاضية $tag', (t) async {
+      SharedPreferences.setMockInitialValues({});
+      await shot(t, 'favourites_empty_$tag', dark, const FavouritesScreen());
+    });
     testWidgets('البحث $tag', (t) async {
       await shot(t, 'search_$tag', dark, const SearchScreen(),
           after: (t) async {

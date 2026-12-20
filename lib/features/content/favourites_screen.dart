@@ -28,7 +28,8 @@ class FavouritesScreen extends StatelessWidget {
           Text('السور', style: theme.textTheme.titleSmall?.copyWith(color: p.goldInk)),
           const SizedBox(height: 8),
           if (surahs.isEmpty)
-            Text('لا سور محفوظة', style: theme.textTheme.bodySmall)
+            Text('لا سور محفوظة',
+                style: theme.textTheme.bodySmall?.copyWith(color: p.muted))
           else
             ...surahs.map((n) {
               final s = QuranRepo.i.surah(n);
@@ -47,7 +48,8 @@ class FavouritesScreen extends StatelessWidget {
           Text('الأحاديث', style: theme.textTheme.titleSmall?.copyWith(color: p.goldInk)),
           const SizedBox(height: 8),
           if (hadithIds.isEmpty)
-            Text('لا أحاديث محفوظة — اضغط أيقونة الحفظ داخل باب الحديث', style: theme.textTheme.bodySmall)
+            Text('لا أحاديث محفوظة — اضغط أيقونة الحفظ داخل باب الحديث',
+                style: theme.textTheme.bodySmall?.copyWith(color: p.muted))
           else
             ...hadithIds.map((id) {
               final parts = id.split('-');
