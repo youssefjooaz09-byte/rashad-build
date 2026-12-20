@@ -26,14 +26,25 @@ class SiteHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              Image.asset(
-                'assets/img/site_logo.png',
-                height: 38,
-                filterQuality: FilterQuality.high,
-                // الشعار في الموقع بيبان ذهبي على الغامق؛ الملف نفسه حبر
-                // غامق، فبنلوّنه بلون النصّ الذهبي في الوضع الغامق بس.
-                color: p.isDark ? p.goldInk : null,
-                colorBlendMode: p.isDark ? BlendMode.srcIn : null,
+              // الشعار النصّي «مآب» بدل صورة site_logo.png لأن الصورة كانت
+              // محتوية الاسم القديم مرسومًا جوّاها (مش قابل للبحث في الكود).
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.nightlight_round, size: 18, color: p.gold),
+                  const SizedBox(width: 7),
+                  Text(
+                    'مآب',
+                    style: TextStyle(
+                      fontFamily: MaabFonts.heading,
+                      fontSize: 26,
+                      height: 1,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0,
+                      color: p.isDark ? p.goldInk : p.text,
+                    ),
+                  ),
+                ],
               ),
               const Spacer(),
               _RoundButton(

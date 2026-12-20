@@ -31,7 +31,17 @@ class LogoBadge extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(shape: BoxShape.circle, color: p.surface),
         padding: EdgeInsets.all(size * 0.16),
-        child: Image.asset('assets/img/logo_green.png', fit: BoxFit.contain),
+        child: FittedBox(
+          fit: BoxFit.contain,
+          child: Text(
+            'مآب',
+            style: TextStyle(
+              fontFamily: MaabFonts.heading,
+              fontWeight: FontWeight.w700,
+              color: p.text,
+            ),
+          ),
+        ),
       ),
     );
   }

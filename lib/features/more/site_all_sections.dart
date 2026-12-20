@@ -64,6 +64,8 @@ class _SiteAllSectionsState extends State<SiteAllSections> {
     ];
     return Scaffold(
       backgroundColor: p.bg,
+      // نفس هيدر باقي الشاشات الداخلية (AppBar) بدل هيدر الموقع القديم.
+      appBar: AppBar(title: const Text('جميع الأقسام')),
       body: Stack(
         children: [
           const SitePageBackdrop(),
@@ -76,14 +78,11 @@ class _SiteAllSectionsState extends State<SiteAllSections> {
                     24,
               ),
               children: [
-                const SiteHeader(),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                const SiteCrumbs(current: 'جميع الأقسام'),
-                const SiteSecTitle('جميع الأقسام'),
                 Padding(
                   padding: const EdgeInsets.only(top: 6, bottom: 12),
                   child: SiteSearchField(
