@@ -18,11 +18,15 @@ import 'package:basair/features/hadith/hadith_screen.dart';
 import 'package:basair/features/more/all_sections_screen.dart';
 import 'package:basair/features/content/favourites_screen.dart';
 import 'package:basair/features/content/fiqh_screen.dart';
+import 'package:basair/features/content/names_screen.dart';
+import 'package:basair/features/content/sirah_screen.dart';
+import 'package:basair/features/library/library_screen.dart' show GalleryScreen;
 import 'package:basair/features/qisas/qisas_kitab_screen.dart';
 import 'package:basair/features/qisas/qisas_screen.dart';
 import 'package:basair/features/worship/prayer_screen.dart';
 import 'package:basair/features/library/library_screen.dart';
 import 'package:basair/features/quran/quran_screen.dart';
+import 'package:basair/features/quran/surah_screen.dart';
 import 'package:basair/features/settings/settings_screen.dart';
 import 'package:basair/features/worship/adhkar_screen.dart';
 import 'package:basair/theme/app_theme.dart';
@@ -127,6 +131,10 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       await shot(t, 'favourites_empty_$tag', dark, const FavouritesScreen());
     });
+    testWidgets('المصحف $tag', (t) => shot(t, 'mushaf_$tag', dark, const SurahScreen(surahNumber: 18)));
+    testWidgets('أسماء الله $tag', (t) => shot(t, 'names_$tag', dark, const NamesScreen()));
+    testWidgets('السيرة $tag', (t) => shot(t, 'seerah_$tag', dark, const SeerahScreen()));
+    testWidgets('الصور $tag', (t) => shot(t, 'gallery_$tag', dark, const GalleryScreen()));
     testWidgets('البحث $tag', (t) async {
       await shot(t, 'search_$tag', dark, const SearchScreen(),
           after: (t) async {
