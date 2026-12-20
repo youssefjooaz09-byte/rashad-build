@@ -60,6 +60,7 @@ const _siteExpected = <String, String>{
   'سجّل تلاوتك': 'RecordScreen',
   'تسميع الحفظ': 'TasmeeScreen',
   'رحلة الختم': 'KhatmScreen',
+  'الأئمة': 'ImamsScreen',
   'الأحاديث النبوية': 'HadithScreen',
   'السيرة النبوية': 'SeerahScreen',
   'الصحابة': 'SahabaScreen',

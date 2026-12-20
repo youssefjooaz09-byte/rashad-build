@@ -24,6 +24,7 @@ import '../media/stories_screen.dart';
 import '../media/videos_screen.dart';
 import '../qisas/qisas_kitab_screen.dart';
 import '../quran/egypt_reciters_screen.dart';
+import '../quran/imams_screen.dart';
 import '../quran/quran_screen.dart';
 import '../quran/reciters_screen.dart';
 import '../quran/record_screen.dart';
@@ -99,6 +100,7 @@ final List<SiteSectionGroup> siteSectionGroups = [
   ]),
   SiteSectionGroup('الصوتيات والإنشاد', [
     _s('إذاعة القرآن الكريم', 14, () => const SiteRadioScreen()),
+    _s('الأئمة', 9, () => const ImamsScreen()),
     _s('مدرسة التلاوة المصرية القديمة', 15, () => const EgyptRecitersScreen()),
     _s('الابتهالات والمبتهلون', 16, () => const SiteIbtihalatScreen()),
   ]),

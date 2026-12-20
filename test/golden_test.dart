@@ -48,7 +48,7 @@ Future<void> _loadFonts() async {
       Future.value(
         ByteData.sublistView(
           File(
-            '/home/sandbox/sdk/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+            '/home/sandbox/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
           ).readAsBytesSync(),
         ),
       ),
