@@ -80,9 +80,9 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
 
   static const _colors = <String, int>{
     'أبيض': 0xFFFFFFFF,
-    'ذهبي': 0xFFC5A66A,
-    'كريمي': 0xFFF5F0E6,
-    'كحلي': 0xFF172B46,
+    'ذهبي': 0xFFBFC8D3,
+    'كريمي': 0xFFF5F7FA,
+    'كحلي': 0xFF263D58,
   };
 
   @override
@@ -398,13 +398,13 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
                                 decoration: BoxDecoration(
                                   color: _colorIndex == i
                                       ? (p.isDark
-                                          ? const Color(0xFFC5A66A)
-                                          : const Color(0xFF172B46))
+                                          ? const Color(0xFFBFC8D3)
+                                          : const Color(0xFF263D58))
                                       : p.surface,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
                                     color: _colorIndex == i
-                                        ? const Color(0xFFC5A66A)
+                                        ? const Color(0xFFBFC8D3)
                                         : p.border,
                                   ),
                                 ),
@@ -415,7 +415,7 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
                                     fontSize: 13,
                                     color: _colorIndex == i
                                         ? (p.isDark
-                                            ? const Color(0xFF0E1A2B)
+                                            ? const Color(0xFF101C2C)
                                             : Colors.white)
                                         : p.text,
                                   ),
@@ -445,10 +445,10 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: p.isDark
-                                ? const Color(0xFFC5A66A)
-                                : const Color(0xFF172B46),
+                                ? const Color(0xFFBFC8D3)
+                                : const Color(0xFF263D58),
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: const Color(0xFFC5A66A)),
+                            border: Border.all(color: const Color(0xFFBFC8D3)),
                           ),
                           child: Text(
                             _busy
@@ -459,7 +459,7 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: p.isDark
-                                  ? const Color(0xFF0E1A2B)
+                                  ? const Color(0xFF101C2C)
                                   : Colors.white,
                             ),
                           ),
@@ -720,10 +720,10 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
             width: 104,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: _sceneIdx == idx ? const Color(0xFF172B46) : p.surface,
+              color: _sceneIdx == idx ? const Color(0xFF263D58) : p.surface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: _sceneIdx == idx ? const Color(0xFFC5A66A) : p.border,
+                color: _sceneIdx == idx ? const Color(0xFFBFC8D3) : p.border,
               ),
             ),
             child: Text(

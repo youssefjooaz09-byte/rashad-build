@@ -209,11 +209,11 @@ class _SiteReportScreenState extends State<SiteReportScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
           decoration: BoxDecoration(
             color: primary
-                ? (p.isDark ? const Color(0xFFC5A66A) : const Color(0xFF172B46))
+                ? (p.isDark ? const Color(0xFFBFC8D3) : const Color(0xFF263D58))
                 : p.surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: primary ? const Color(0xFFC5A66A) : p.border,
+              color: primary ? const Color(0xFFBFC8D3) : p.border,
             ),
           ),
           child: Align(
@@ -226,8 +226,8 @@ class _SiteReportScreenState extends State<SiteReportScreen> {
                 fontSize: 14.7,
                 fontWeight: FontWeight.w700,
                 color: primary
-                    ? (p.isDark ? const Color(0xFF0E1A2B) : Colors.white)
-                    : (p.isDark ? p.text : const Color(0xFF172B46)),
+                    ? (p.isDark ? const Color(0xFF101C2C) : Colors.white)
+                    : (p.isDark ? p.text : const Color(0xFF263D58)),
               ),
             ),
           ),

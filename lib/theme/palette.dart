@@ -28,29 +28,29 @@ class T {
   // ---- حبر العلامة ----
   static Color green = D.text;
   static Color greenDeep = D.bg;
-  static Color greenSoft = const Color(0xFFF5EDDC);
+  static Color greenSoft = const Color(0xFFE8EDF3);
 
   /// لون النص/الأيقونة فوق اللوح الغامق: عاجي في الوضعين لأن اللوح غامق دايمًا.
-  static Color onGreen = const Color(0xFFF7F2E7);
+  static Color onGreen = const Color(0xFFF5F7FA);
 
   /// لون النص فوق اللوح الغامق (hero) — فاتح في الوضعين.
-  static Color onHero = const Color(0xFFF7F2E7);
+  static Color onHero = const Color(0xFFF5F7FA);
 
   /// اللمسة الذهبية فوق اللوح الغامق.
   static Color heroAccent = D.gold;
 
   /// نصّ/أيقونة فوق الذهبي: أخضر غامق غامق في الوضعين، لأن الذهبي فاتح في الوضعين
   /// (‏T.bg كان بيتحسب هنا، وفي الفاتح كان بيطلع عاجي على ذهبي = 2.96:1).
-  static const Color onGold = Color(0xFF102E25);
+  static const Color onGold = Color(0xFF101C2C);
 
   // ---- الذهبي ----
   static Color gold = D.gold;
   static Color goldInk = D.goldInk;
-  static Color goldSoft = const Color(0xFFF5EDDC);
+  static Color goldSoft = const Color(0xFFE8EDF3);
 
   // ---- اللمسة ----
   static Color accent = D.goldInk;
-  static Color accentSoft = const Color(0xFFF5EDDC);
+  static Color accentSoft = const Color(0xFFE8EDF3);
   static Color accentDark = D.goldInk;
 
   // ---- النصوص ----
@@ -74,15 +74,15 @@ class T {
     greenDeep = D.bg;
     // تشميع الذهبي الشفّاف فوق الأخضر الغامق كان بيطلع رمادي موحّل، فبقى لون ثابت
     // لكل وضع: عاجي مذهّب في الفاتح، أخضر غامق مرتفع في الغامق.
-    greenSoft = isDark ? const Color(0xFF0B5C46) : const Color(0xFFF5EDDC);
-    onGreen = const Color(0xFFF7F2E7);
-    onHero = const Color(0xFFF7F2E7);
+    greenSoft = isDark ? const Color(0xFF2A4258) : const Color(0xFFE8EDF3);
+    onGreen = const Color(0xFFF5F7FA);
+    onHero = const Color(0xFFF5F7FA);
     heroAccent = D.gold;
     gold = D.gold;
     goldInk = D.goldInk;
-    goldSoft = isDark ? const Color(0xFF0B5C46) : const Color(0xFFF5EDDC);
+    goldSoft = isDark ? const Color(0xFF2A4258) : const Color(0xFFE8EDF3);
     accent = D.goldInk;
-    accentSoft = isDark ? const Color(0xFF0B5C46) : const Color(0xFFF5EDDC);
+    accentSoft = isDark ? const Color(0xFF2A4258) : const Color(0xFFE8EDF3);
     accentDark = D.goldInk;
     text = D.text;
     muted = D.muted;

@@ -137,8 +137,8 @@ class SiteHero extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: dark
-              ? const [Color(0xFF172B46), Color(0xFF0E1A2B)]
-              : const [Color(0xFFF8F3E9), Color(0xFFF5F0E6), Color(0xFFEFE8DA)],
+              ? const [Color(0xFF263D58), Color(0xFF101C2C)]
+              : const [Color(0xFFF8F3E9), Color(0xFFF5F7FA), Color(0xFFEFE8DA)],
           stops: dark ? null : const [0, 0.6, 1],
         ),
       ),
@@ -154,9 +154,9 @@ class SiteHero extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: RadialGradient(
                   colors: [
-                    (dark ? const Color(0xFFC5A66A) : const Color(0xFFF7E2B0))
+                    (dark ? const Color(0xFFBFC8D3) : const Color(0xFFF7E2B0))
                         .withValues(alpha: dark ? 0.25 : 0.95),
-                    (dark ? const Color(0xFFC5A66A) : const Color(0xFFF7E2B0))
+                    (dark ? const Color(0xFFBFC8D3) : const Color(0xFFF7E2B0))
                         .withValues(alpha: 0),
                   ],
                 ),
@@ -201,7 +201,7 @@ class SiteHero extends StatelessWidget {
                         width: 7,
                         height: 7,
                         decoration: const BoxDecoration(
-                          color: Color(0xFFC5A66A),
+                          color: Color(0xFFBFC8D3),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -217,7 +217,7 @@ class SiteHero extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                           letterSpacing: 11.2 * 0.10,
                           color: dark
-                              ? const Color(0xFFDDC99D)
+                              ? const Color(0xFFDCE3EB)
                               : const Color(0xFF243B59),
                         ),
                       ),
@@ -237,8 +237,8 @@ class SiteHero extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                     ).copyWith(
                       color: dark
-                          ? const Color(0xFFF5F0E6)
-                          : const Color(0xFF172B46),
+                          ? const Color(0xFFF5F7FA)
+                          : const Color(0xFF263D58),
                     ),
                   ),
                 ),
@@ -253,7 +253,7 @@ class SiteHero extends StatelessWidget {
                       end: Alignment.centerLeft,
                       colors: [
                         Color(0xFFD9B96F),
-                        Color(0xFFC5A66A),
+                        Color(0xFFBFC8D3),
                         Color(0xFF8E6C2C),
                       ],
                       stops: [0, 0.45, 1],
@@ -283,7 +283,7 @@ class SiteHero extends StatelessWidget {
                         fontSize: 17.6,
                         height: 1.8,
                         color: dark
-                            ? const Color(0xFFB8BFC9)
+                            ? const Color(0xFF8296A9)
                             : const Color(0xFF6A7480),
                       ),
                     ),
@@ -337,7 +337,7 @@ class SiteHero extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [Color(0xFFC5A66A), Color(0x00C5A66A)],
+                          colors: [Color(0xFFBFC8D3), Color(0x00C5A66A)],
                         ),
                       ),
                     ),
@@ -368,11 +368,11 @@ class _HeroButton extends StatelessWidget {
     final p = MaabTheme.paletteOf(context);
     final dark = p.isDark;
     final bg = primary
-        ? (dark ? const Color(0xFFC5A66A) : const Color(0xFF172B46))
+        ? (dark ? const Color(0xFFBFC8D3) : const Color(0xFF263D58))
         : Colors.transparent;
     final fg = primary
-        ? (dark ? const Color(0xFF0E1A2B) : Colors.white)
-        : (dark ? const Color(0xFFDDC99D) : const Color(0xFF172B46));
+        ? (dark ? const Color(0xFF101C2C) : Colors.white)
+        : (dark ? const Color(0xFFDCE3EB) : const Color(0xFF263D58));
 
     return Material(
       color: bg,
@@ -389,7 +389,7 @@ class _HeroButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             border: primary
                 ? null
-                : Border.all(color: const Color(0xFFC5A66A).withValues(alpha: 0.7)),
+                : Border.all(color: const Color(0xFFBFC8D3).withValues(alpha: 0.7)),
           ),
           child: Text(
             label,

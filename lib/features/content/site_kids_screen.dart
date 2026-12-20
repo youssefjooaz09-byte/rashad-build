@@ -151,7 +151,7 @@ class _KidsCard extends StatelessWidget {
                           fontFamily: MaabFonts.heading,
                           fontSize: 13.12,
                           fontWeight: FontWeight.w700,
-                          color: p.isDark ? p.text : const Color(0xFF172B46),
+                          color: p.isDark ? p.text : const Color(0xFF263D58),
                         ),
                       ),
                     ),

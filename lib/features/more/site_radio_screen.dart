@@ -152,10 +152,10 @@ class _SiteRadioScreenState extends State<SiteRadioScreen> {
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: p.isDark
-                                      ? const Color(0xFFC5A66A)
-                                      : const Color(0xFF172B46),
+                                      ? const Color(0xFFBFC8D3)
+                                      : const Color(0xFF263D58),
                                   border: Border.all(
-                                    color: const Color(0xFFC5A66A),
+                                    color: const Color(0xFFBFC8D3),
                                     width: 2,
                                   ),
                                 ),
@@ -165,7 +165,7 @@ class _SiteRadioScreenState extends State<SiteRadioScreen> {
                                       : Icons.play_arrow_rounded,
                                   size: 48,
                                   color: p.isDark
-                                      ? const Color(0xFF0E1A2B)
+                                      ? const Color(0xFF101C2C)
                                       : Colors.white,
                                 ),
                               ),
@@ -232,11 +232,11 @@ class _SiteRadioScreenState extends State<SiteRadioScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         decoration: BoxDecoration(
           color: active
-              ? (p.isDark ? const Color(0xFFC5A66A) : const Color(0xFF172B46))
+              ? (p.isDark ? const Color(0xFFBFC8D3) : const Color(0xFF263D58))
               : p.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-              color: active ? const Color(0xFFC5A66A) : p.border),
+              color: active ? const Color(0xFFBFC8D3) : p.border),
         ),
         child: Align(
           widthFactor: 1,
@@ -248,8 +248,8 @@ class _SiteRadioScreenState extends State<SiteRadioScreen> {
               fontSize: 13.12,
               fontWeight: FontWeight.w700,
               color: active
-                  ? (p.isDark ? const Color(0xFF0E1A2B) : Colors.white)
-                  : (p.isDark ? p.text : const Color(0xFF172B46)),
+                  ? (p.isDark ? const Color(0xFF101C2C) : Colors.white)
+                  : (p.isDark ? p.text : const Color(0xFF263D58)),
             ),
           ),
         ),

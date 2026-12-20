@@ -10,33 +10,33 @@ import 'package:flutter/material.dart';
 class MaabColors {
   MaabColors._();
 
-  // الكحلي (لوحة الموقع)
-  static const green900 = Color(0xFF0E1A2B); // كحلي غامق — خلفية الوضع الغامق (من الموقع)
-  static const green800 = Color(0xFF172B46); // كحلي — سطح الوضع الغامق
-  static const green700 = Color(0xFF172B46); // الأساسي (primary) — كحلي الموقع
-  static const green600 = Color(0xFF1E3554); // كحلي أفتح قليلًا
+  // هوية مآب: Midnight Blue × Silver
+  static const green900 = Color(0xFF101C2C); // Midnight Navy — خلفية الوضع الغامق
+  static const green800 = Color(0xFF1B2E45); // سطح الكارت في الغامق
+  static const green700 = Color(0xFF263D58); // Deep Blue — الأساسي والبطاقات
+  static const green600 = Color(0xFF2F4A69); // درجة أعلى
 
-  // الذهبي
-  static const gold700 = Color(0xFF172B46); // نصّ الذهبي في الوضع الفاتح = كحلي الموقع (زي body.light a)
-  static const gold600 = Color(0xFF172B46); // نفس السبب
-  static const gold500 = Color(0xFFC5A66A); // ذهبي أساسي (للحدود والأيقونات)
-  static const gold400 = Color(0xFFDDC99D); // ذهبي فاتح (نصّ على الأخضر)
-  static const gold200 = Color(0xFFEFE3C8); // ذهبي باهت (خلفية أيقونة)
-  static const copper = Color(0xFFB08A5A); // نحاسي — نحاسي الموقع
+  // الفضي بدل الذهبي
+  static const gold700 = Color(0xFF263D58);
+  static const gold600 = Color(0xFF263D58);
+  static const gold500 = Color(0xFFBFC8D3); // Silver — الأيقونات والحدود
+  static const gold400 = Color(0xFFDCE3EB); // Soft Gray — نص على الغامق
+  static const gold200 = Color(0xFFE8EDF3); // خلفية أيقونة
+  static const copper = Color(0xFF8296A9); // Slate Blue
 
   // المحايدات
-  static const ivory = Color(0xFFF5F0E6); // كريمي الموقع — خلفية الشاشة الفاتحة
-  static const paper = Color(0xFFFFFFFF); // ورقي — سطح البطاقة
-  static const line = Color(0xFFE7E0D3); // الحدود
-  static const lineStrong = Color(0xFFD8CFBD);
-  static const ink = Color(0xFF263449); // نصّ أساسي — كحلي الموقع
-  static const ink2 = Color(0xFF3A4A61); // نصّ ثانوي
-  static const muted = Color(0xFF555E6A); // نصّ خافت — أغمق قليلًا من #77808C بتاع الموقع عشان يعدّي 4.5:1 على الكريمي والـcardb
-  static const onGreen = Color(0xFFF5F0E6); // نصّ كريمي على الكحلي
+  static const ivory = Color(0xFFF5F7FA); // Ice White — خلفية الشاشة الفاتحة
+  static const paper = Color(0xFFFFFFFF);
+  static const line = Color(0xFFDCE3EB);
+  static const lineStrong = Color(0xFFBFC8D3);
+  static const ink = Color(0xFF101C2C); // نص أساسي
+  static const ink2 = Color(0xFF263D58); // نص ثانوي
+  static const muted = Color(0xFF55677A); // نص خافت (٤.٦:١ على Ice White)
+  static const onGreen = Color(0xFFF5F7FA);
 
   // الدلالات
-  static const ok = Color(0xFF1E6B52);
-  static const warn = Color(0xFFB9772B);
+  static const ok = Color(0xFF2F7D68);
+  static const warn = Color(0xFF9A6A2E);
   static const bad = Color(0xFFB3261E);
 }
 
@@ -317,7 +317,7 @@ class MaabPalette {
     brightness: Brightness.light,
     bg: MaabColors.ivory,
     surface: MaabColors.paper,
-    surfaceAlt: Color(0xFFE7E0D3),
+    surfaceAlt: Color(0xFFDCE3EB),
     text: MaabColors.ink,
     text2: MaabColors.ink2,
     primary: MaabColors.green700,
@@ -327,7 +327,7 @@ class MaabPalette {
     // الموقع بيستخدم الذهبي للنصّ على الأسطح الغامقة بس؛ في الوضع الفاتح
     // بيلجأ للكحلي: body.light a{color:#172B46} و h2.sec{color:var(--purple)}
     // و--purple في light.css = #172B46. فده لون الموقع، مش لون من عندي.
-    goldInk: Color(0xFF172B46),
+    goldInk: MaabColors.green700,
     border: MaabColors.line,
     onGreen: MaabColors.onGreen,
     ok: MaabColors.ok,
@@ -340,21 +340,21 @@ class MaabPalette {
     surface: MaabColors.green800,
     // green700 مش سطح للنصّ في الوضع الغامق: النصّ عليه كان بينزل لـ٣.٥–٣.٩:١.
     // أي سطح شايل نصّ بيقعد على green800، وgreen700 يفضل للأيقونات والحدود.
-    surfaceAlt: Color(0xFF1E3554),
+    surfaceAlt: Color(0xFF2A4258),
     text: MaabColors.onGreen,
-    text2: Color(0xFFC2BFA6),
+    text2: MaabColors.gold400,
     // primary كان مساوي لـsurfaceAlt (٣د٣ﻫ٢أ) فالكارت الأساسي ما كانش له أي
     // فرق عن الكروت العادية؛ بقى green700 (نفس أساس الوضع الفاتح).
     primary: MaabColors.green700,
-    muted: Color(0xFFCFDCD2),
+    muted: MaabColors.gold500,
     gold: MaabColors.gold500,
-    goldInk: Color(0xFFDDC99D),
+    goldInk: MaabColors.gold400,
     // والحدود كانت هي نفس السطح (١.٠٠:١ يعني مش باينة)؛ بقيت أفتح:
     // ٢.٦١:١ على surface و١.٩٩:١ على surfaceAlt.
-    border: Color(0xFF6A6B4A),
+    border: Color(0xFF3A5068),
     onGreen: MaabColors.onGreen,
     // نفس قيم D.success / D.danger في الوضع الغامق — مصدر واحد.
-    ok: Color(0xFF4FB08C),
+    ok: Color(0xFF4FA98C),
     bad: Color(0xFFE4796F),
   );
 }

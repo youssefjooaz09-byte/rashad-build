@@ -7,7 +7,7 @@ import '../../theme/maab_theme.dart';
 /// ألوان الموقع اللي مش في لوحة التطبيق.
 /// --gold2 في الموقع بيتغيّر بين الوضعين: #9A7B3F في الفاتح، #DDC99D في الغامق.
 Color siteGold2(MaabPalette p) =>
-    p.isDark ? const Color(0xFFDDC99D) : const Color(0xFF9A7B3F);
+    p.isDark ? const Color(0xFFDCE3EB) : const Color(0xFF263D58);
 
 /// خلفية .cs-item: rgba(255,255,255,.04) فوق الكارت في الغامق، وأبيض في الفاتح.
 Color siteItemBg(MaabPalette p) => p.isDark

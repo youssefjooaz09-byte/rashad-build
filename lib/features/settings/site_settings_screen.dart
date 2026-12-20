@@ -261,13 +261,13 @@ class _SiteSettingsScreenState extends State<SiteSettingsScreen> {
                   decoration: BoxDecoration(
                     color: i == active
                         ? (p.isDark
-                            ? const Color(0xFFC5A66A)
-                            : const Color(0xFF172B46))
+                            ? const Color(0xFFBFC8D3)
+                            : const Color(0xFF263D58))
                         : p.surface,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: i == active
-                          ? const Color(0xFFC5A66A)
+                          ? const Color(0xFFBFC8D3)
                           : p.border,
                     ),
                   ),
@@ -278,8 +278,8 @@ class _SiteSettingsScreenState extends State<SiteSettingsScreen> {
                       fontSize: 13.12,
                       fontWeight: FontWeight.w700,
                       color: i == active
-                          ? (p.isDark ? const Color(0xFF0E1A2B) : Colors.white)
-                          : (p.isDark ? p.text : const Color(0xFF172B46)),
+                          ? (p.isDark ? const Color(0xFF101C2C) : Colors.white)
+                          : (p.isDark ? p.text : const Color(0xFF263D58)),
                     ),
                   ),
                 ),

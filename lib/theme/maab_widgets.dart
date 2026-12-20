@@ -609,11 +609,11 @@ class MaabNavBar extends StatelessWidget {
     // ظل 0 -4 16، أيقونة ٣٠، ليبل ١١.٥٢.
     return Container(
       decoration: BoxDecoration(
-        color: p.isDark ? const Color(0xFF172B46) : Colors.white,
-        border: const Border(top: BorderSide(color: Color(0xFFC5A66A))),
+        color: p.isDark ? const Color(0xFF263D58) : Colors.white,
+        border: const Border(top: BorderSide(color: Color(0xFFBFC8D3))),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF172B46)
+            color: const Color(0xFF263D58)
                 .withValues(alpha: p.isDark ? 0.35 : 0.10),
             blurRadius: 16,
             offset: const Offset(0, -4),
@@ -643,7 +643,7 @@ class _Cell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = MaabTheme.paletteOf(context);
-    final ink = p.isDark ? const Color(0xFFF5F0E6) : const Color(0xFF263449);
+    final ink = p.isDark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58);
     return InkWell(
       onTap: item.onTap,
       child: Column(

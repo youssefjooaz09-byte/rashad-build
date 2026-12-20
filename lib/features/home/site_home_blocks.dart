@@ -59,18 +59,18 @@ class SitePrayerCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
       decoration: BoxDecoration(
-        color: dark ? const Color(0xFF172B46) : Colors.white,
+        color: dark ? const Color(0xFF263D58) : Colors.white,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
           color: dark
-              ? const Color(0xFFDDC99D).withValues(alpha: 0.25)
-              : const Color(0xFFE7E0D3),
+              ? const Color(0xFFDCE3EB).withValues(alpha: 0.25)
+              : const Color(0xFFDCE3EB),
         ),
         boxShadow: [
           BoxShadow(
             color: dark
                 ? Colors.black.withValues(alpha: 0.4)
-                : const Color(0xFF172B46).withValues(alpha: 0.10),
+                : const Color(0xFF263D58).withValues(alpha: 0.10),
             blurRadius: 44,
             offset: const Offset(0, 18),
           ),
@@ -86,7 +86,7 @@ class SitePrayerCard extends StatelessWidget {
               fontFamily: MaabFonts.ui,
               fontSize: 11.84,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
           const SizedBox(height: 2),
@@ -98,7 +98,7 @@ class SitePrayerCard extends StatelessWidget {
               fontSize: 25.6,
               height: 1.35,
               fontWeight: FontWeight.w600,
-              color: dark ? const Color(0xFFF5F0E6) : const Color(0xFF172B46),
+              color: dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58),
             ),
           ),
           const SizedBox(height: 2),
@@ -109,7 +109,7 @@ class SitePrayerCard extends StatelessWidget {
               fontFamily: MaabFonts.ui,
               fontSize: 14.4,
               height: 1.9,
-              color: dark ? const Color(0xFFDDC99D) : const Color(0xFF9A7B3F),
+              color: dark ? const Color(0xFFDCE3EB) : const Color(0xFF263D58),
             ),
           ),
           const SizedBox(height: 2),
@@ -120,7 +120,7 @@ class SitePrayerCard extends StatelessWidget {
               fontFamily: MaabFonts.ui,
               fontSize: 12.48,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
           const SizedBox(height: 12),
@@ -152,7 +152,7 @@ class SitePrayerCard extends StatelessWidget {
                   fontSize: 12,
                   height: 1.9,
                   color:
-                      dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+                      dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
                 ),
               ),
               Text(
@@ -162,7 +162,7 @@ class SitePrayerCard extends StatelessWidget {
                   fontSize: 12,
                   height: 1.9,
                   color:
-                      dark ? const Color(0xFFDDC99D) : const Color(0xFF9A7B3F),
+                      dark ? const Color(0xFFDCE3EB) : const Color(0xFF263D58),
                 ),
               ),
             ],
@@ -189,14 +189,14 @@ class _PrayerCell extends StatelessWidget {
     final p = MaabTheme.paletteOf(context);
     final dark = p.isDark;
     final bg = on
-        ? (dark ? const Color(0xFFC5A66A) : const Color(0xFF172B46))
+        ? (dark ? const Color(0xFFBFC8D3) : const Color(0xFF263D58))
         : Colors.transparent;
     final fg = on
-        ? (dark ? const Color(0xFF0E1A2B) : Colors.white)
-        : (dark ? const Color(0xFFF5F0E6) : const Color(0xFF263449));
+        ? (dark ? const Color(0xFF101C2C) : Colors.white)
+        : (dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58));
     final sub = on
-        ? (dark ? const Color(0xFF0E1A2B) : const Color(0xFFDDC99D))
-        : (dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C));
+        ? (dark ? const Color(0xFF101C2C) : const Color(0xFFDCE3EB))
+        : (dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9));
 
     return Container(
       constraints: const BoxConstraints(minHeight: 70),
@@ -206,10 +206,10 @@ class _PrayerCell extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: on
-              ? const Color(0xFFC5A66A)
+              ? const Color(0xFFBFC8D3)
               : (dark
-                  ? const Color(0xFFDDC99D).withValues(alpha: 0.2)
-                  : const Color(0xFFE7E0D3)),
+                  ? const Color(0xFFDCE3EB).withValues(alpha: 0.2)
+                  : const Color(0xFFDCE3EB)),
         ),
       ),
       child: Column(
@@ -265,9 +265,9 @@ class SiteAyahCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
-        color: dark ? const Color(0xFF172B46) : Colors.white,
+        color: dark ? const Color(0xFF263D58) : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFC5A66A)),
+        border: Border.all(color: const Color(0xFFBFC8D3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -279,7 +279,7 @@ class SiteAyahCard extends StatelessWidget {
               fontSize: 16,
               height: 1.9,
               fontWeight: FontWeight.w700,
-              color: dark ? const Color(0xFFDDC99D) : const Color(0xFF9A7B3F),
+              color: dark ? const Color(0xFFDCE3EB) : const Color(0xFF263D58),
             ),
           ),
           const SizedBox(height: 8),
@@ -291,7 +291,7 @@ class SiteAyahCard extends StatelessWidget {
               fontFamily: MaabFonts.mushaf,
               fontSize: 22.4,
               height: 2.2,
-              color: dark ? const Color(0xFFF5F0E6) : const Color(0xFF263449),
+              color: dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58),
             ),
           ),
           const SizedBox(height: 6),
@@ -302,7 +302,7 @@ class SiteAyahCard extends StatelessWidget {
               fontFamily: MaabFonts.ui,
               fontSize: 14.4,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
         ],
@@ -345,9 +345,9 @@ class _SiteDlBoxState extends State<SiteDlBox> {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
-        color: dark ? const Color(0xFF172B46) : Colors.white,
+        color: dark ? const Color(0xFF263D58) : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFC5A66A)),
+        border: Border.all(color: const Color(0xFFBFC8D3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -359,7 +359,7 @@ class _SiteDlBoxState extends State<SiteDlBox> {
               fontSize: 18.4,
               height: 1.9,
               fontWeight: FontWeight.w700,
-              color: dark ? const Color(0xFFF5F0E6) : const Color(0xFF263449),
+              color: dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58),
             ),
           ),
           const SizedBox(height: 6),
@@ -369,7 +369,7 @@ class _SiteDlBoxState extends State<SiteDlBox> {
               fontFamily: MaabFonts.ui,
               fontSize: 14.4,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
           const SizedBox(height: 10),
@@ -391,7 +391,7 @@ class _SiteDlBoxState extends State<SiteDlBox> {
               fontFamily: MaabFonts.ui,
               fontSize: 13.6,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
           const SizedBox(height: 10),
@@ -401,7 +401,7 @@ class _SiteDlBoxState extends State<SiteDlBox> {
               fontFamily: MaabFonts.ui,
               fontSize: 12.8,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
         ],
@@ -422,11 +422,11 @@ class _BoxBtn extends StatelessWidget {
     final p = MaabTheme.paletteOf(context);
     final dark = p.isDark;
     final bg = gold
-        ? (dark ? const Color(0xFFC5A66A) : const Color(0xFF172B46))
+        ? (dark ? const Color(0xFFBFC8D3) : const Color(0xFF263D58))
         : Colors.transparent;
     final fg = gold
-        ? (dark ? const Color(0xFF0E1A2B) : Colors.white)
-        : (dark ? const Color(0xFFDDC99D) : const Color(0xFF172B46));
+        ? (dark ? const Color(0xFF101C2C) : Colors.white)
+        : (dark ? const Color(0xFFDCE3EB) : const Color(0xFF263D58));
     return Material(
       color: bg,
       borderRadius: BorderRadius.circular(12),
@@ -439,7 +439,7 @@ class _BoxBtn extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFC5A66A)),
+            border: Border.all(color: const Color(0xFFBFC8D3)),
           ),
           child: Text(
             label,
@@ -477,13 +477,13 @@ class SiteRamadanCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFDDC99D)),
+            border: Border.all(color: const Color(0xFFDCE3EB)),
             gradient: LinearGradient(
               begin: const Alignment(-1, -1),
               end: const Alignment(0.6, 1),
               colors: dark
-                  ? const [Color(0xFF172B46), Color(0xFF0E1A2B)]
-                  : const [Color(0xFFFFFFFF), Color(0xFFF5F0E6)],
+                  ? const [Color(0xFF263D58), Color(0xFF101C2C)]
+                  : const [Color(0xFFFFFFFF), Color(0xFFF5F7FA)],
             ),
             boxShadow: const [
               BoxShadow(
@@ -512,8 +512,8 @@ class SiteRamadanCard extends StatelessWidget {
                         height: 1.9,
                         fontWeight: FontWeight.w700,
                         color: dark
-                            ? const Color(0xFFF5F0E6)
-                            : const Color(0xFF263449),
+                            ? const Color(0xFFF5F7FA)
+                            : const Color(0xFF263D58),
                       ),
                     ),
                     Text(
@@ -523,8 +523,8 @@ class SiteRamadanCard extends StatelessWidget {
                         fontSize: 15.68,
                         height: 1.9,
                         color: dark
-                            ? const Color(0xFFB8BFC9)
-                            : const Color(0xFF77808C),
+                            ? const Color(0xFF8296A9)
+                            : const Color(0xFF8296A9),
                       ),
                     ),
                   ],
@@ -534,7 +534,7 @@ class SiteRamadanCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDDC99D),
+                  color: const Color(0xFFDCE3EB),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -543,7 +543,7 @@ class SiteRamadanCard extends StatelessWidget {
                     fontFamily: MaabFonts.ui,
                     fontSize: 14.4,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF0E1A2B),
+                    color: const Color(0xFF101C2C),
                   ),
                 ),
               ),
@@ -568,7 +568,7 @@ class _MoonPainter extends CustomPainter {
           Rect.fromCircle(center: c.translate(r * 0.55, -r * 0.05), radius: r * 0.95),
         ),
     );
-    canvas.drawPath(moon, Paint()..color = const Color(0xFFDDC99D));
+    canvas.drawPath(moon, Paint()..color = const Color(0xFFDCE3EB));
     final star = Path();
     final sc = c.translate(-r * 0.45, -r * 0.5);
     const pts = <List<double>>[
@@ -605,9 +605,9 @@ class SiteHadithCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
-        color: dark ? const Color(0xFF172B46) : Colors.white,
+        color: dark ? const Color(0xFF263D58) : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFC5A66A)),
+        border: Border.all(color: const Color(0xFFBFC8D3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -619,7 +619,7 @@ class SiteHadithCard extends StatelessWidget {
               fontSize: 16,
               height: 1.9,
               fontWeight: FontWeight.w700,
-              color: dark ? const Color(0xFFDDC99D) : const Color(0xFF9A7B3F),
+              color: dark ? const Color(0xFFDCE3EB) : const Color(0xFF263D58),
             ),
           ),
           const SizedBox(height: 8),
@@ -631,7 +631,7 @@ class SiteHadithCard extends StatelessWidget {
               fontFamily: MaabFonts.scripture,
               fontSize: 19.2,
               height: 2.1,
-              color: dark ? const Color(0xFFF5F0E6) : const Color(0xFF263449),
+              color: dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58),
             ),
           ),
           const SizedBox(height: 8),
@@ -641,7 +641,7 @@ class SiteHadithCard extends StatelessWidget {
               fontFamily: MaabFonts.ui,
               fontSize: 14.4,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
         ],
@@ -694,7 +694,7 @@ class _QuickTile extends StatelessWidget {
     final p = MaabTheme.paletteOf(context);
     final dark = p.isDark;
     return Material(
-      color: dark ? const Color(0xFF172B46) : Colors.white,
+      color: dark ? const Color(0xFF263D58) : Colors.white,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
@@ -705,14 +705,14 @@ class _QuickTile extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFC5A66A)),
+            border: Border.all(color: const Color(0xFFBFC8D3)),
           ),
           child: Text(
             label,
             style: TextStyle(
               fontFamily: MaabFonts.ui,
               fontSize: 16,
-              color: dark ? const Color(0xFFF5F0E6) : const Color(0xFF172B46),
+              color: dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58),
             ),
           ),
         ),
@@ -732,12 +732,12 @@ class SiteReminderCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
       decoration: BoxDecoration(
-        color: dark ? const Color(0xFF172B46) : Colors.white,
+        color: dark ? const Color(0xFF263D58) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: dark
-              ? const Color(0xFFDDC99D).withValues(alpha: 0.25)
-              : const Color(0xFFE7E0D3),
+              ? const Color(0xFFDCE3EB).withValues(alpha: 0.25)
+              : const Color(0xFFDCE3EB),
         ),
       ),
       child: Column(
@@ -750,7 +750,7 @@ class SiteReminderCard extends StatelessWidget {
               fontSize: 16,
               height: 1.9,
               fontWeight: FontWeight.w700,
-              color: dark ? const Color(0xFFF5F0E6) : const Color(0xFF263449),
+              color: dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58),
             ),
           ),
           const SizedBox(height: 4),
@@ -760,7 +760,7 @@ class SiteReminderCard extends StatelessWidget {
               fontFamily: MaabFonts.ui,
               fontSize: 14.4,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
           const SizedBox(height: 10),
@@ -877,7 +877,7 @@ class SiteAllSectionsButton extends StatelessWidget {
     final p = MaabTheme.paletteOf(context);
     return Center(
       child: Material(
-        color: p.isDark ? const Color(0xFFC5A66A) : const Color(0xFF172B46),
+        color: p.isDark ? const Color(0xFFBFC8D3) : const Color(0xFF263D58),
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
@@ -890,7 +890,7 @@ class SiteAllSectionsButton extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFC5A66A)),
+              border: Border.all(color: const Color(0xFFBFC8D3)),
             ),
             child: Text(
               'جميع الأقسام والبحث',
@@ -898,7 +898,7 @@ class SiteAllSectionsButton extends StatelessWidget {
                 fontFamily: MaabFonts.ui,
                 fontSize: 14.72,
                 fontWeight: FontWeight.w600,
-                color: p.isDark ? const Color(0xFF0E1A2B) : Colors.white,
+                color: p.isDark ? const Color(0xFF101C2C) : Colors.white,
               ),
             ),
           ),
@@ -939,12 +939,12 @@ class _SectionTile extends StatelessWidget {
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: Container(
         decoration: BoxDecoration(
-          color: dark ? const Color(0xFF172B46) : Colors.white,
+          color: dark ? const Color(0xFF263D58) : Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: dark
-                ? const Color(0xFFDDC99D).withValues(alpha: 0.25)
-                : const Color(0xFFE7E0D3),
+                ? const Color(0xFFDCE3EB).withValues(alpha: 0.25)
+                : const Color(0xFFDCE3EB),
           ),
         ),
         clipBehavior: Clip.antiAlias,
@@ -954,17 +954,17 @@ class _SectionTile extends StatelessWidget {
           minTileHeight: 86,
           shape: const Border(),
           collapsedShape: const Border(),
-          iconColor: const Color(0xFFC5A66A),
-          collapsedIconColor: const Color(0xFFC5A66A),
+          iconColor: const Color(0xFFBFC8D3),
+          collapsedIconColor: const Color(0xFFBFC8D3),
           expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
           leading: Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFDDC99D).withValues(alpha: 0.12),
+              color: const Color(0xFFDCE3EB).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: const Color(0xFFDDC99D).withValues(alpha: 0.28),
+                color: const Color(0xFFDCE3EB).withValues(alpha: 0.28),
               ),
             ),
             padding: const EdgeInsets.all(9),
@@ -977,7 +977,7 @@ class _SectionTile extends StatelessWidget {
               fontSize: 16.8,
               height: 1.9,
               fontWeight: FontWeight.w600,
-              color: dark ? const Color(0xFFF5F0E6) : const Color(0xFF263449),
+              color: dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58),
             ),
           ),
           subtitle: Text(
@@ -986,7 +986,7 @@ class _SectionTile extends StatelessWidget {
               fontFamily: MaabFonts.ui,
               fontSize: 12.8,
               height: 1.9,
-              color: dark ? const Color(0xFFB8BFC9) : const Color(0xFF77808C),
+              color: dark ? const Color(0xFF8296A9) : const Color(0xFF8296A9),
             ),
           ),
           children: [
@@ -1024,8 +1024,8 @@ class _ItemTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: dark
-                  ? const Color(0xFFDDC99D).withValues(alpha: 0.25)
-                  : const Color(0xFFE7E0D3),
+                  ? const Color(0xFFDCE3EB).withValues(alpha: 0.25)
+                  : const Color(0xFFDCE3EB),
             ),
             color: dark ? Colors.white.withValues(alpha: 0.04) : null,
           ),
@@ -1034,7 +1034,7 @@ class _ItemTile extends StatelessWidget {
             style: TextStyle(
               fontFamily: MaabFonts.ui,
               fontSize: 14.4,
-              color: dark ? const Color(0xFFF5F0E6) : const Color(0xFF263449),
+              color: dark ? const Color(0xFFF5F7FA) : const Color(0xFF263D58),
             ),
           ),
         ),

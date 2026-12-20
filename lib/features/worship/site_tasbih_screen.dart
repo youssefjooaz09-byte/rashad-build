@@ -116,13 +116,13 @@ class _SiteTasbihScreenState extends State<SiteTasbihScreen> {
                                 decoration: BoxDecoration(
                                   color: i == _index
                                       ? (p.isDark
-                                          ? const Color(0xFFC5A66A)
-                                          : const Color(0xFF172B46))
+                                          ? const Color(0xFFBFC8D3)
+                                          : const Color(0xFF263D58))
                                       : p.surface,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
                                     color: i == _index
-                                        ? const Color(0xFFC5A66A)
+                                        ? const Color(0xFFBFC8D3)
                                         : p.border,
                                   ),
                                 ),
@@ -136,7 +136,7 @@ class _SiteTasbihScreenState extends State<SiteTasbihScreen> {
                                       fontSize: 15,
                                       color: i == _index
                                           ? (p.isDark
-                                              ? const Color(0xFF0E1A2B)
+                                              ? const Color(0xFF101C2C)
                                               : Colors.white)
                                           : p.text,
                                     ),
@@ -184,11 +184,11 @@ class _SiteTasbihScreenState extends State<SiteTasbihScreen> {
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   color: p.isDark
-                                      ? const Color(0xFFC5A66A)
-                                      : const Color(0xFF172B46),
+                                      ? const Color(0xFFBFC8D3)
+                                      : const Color(0xFF263D58),
                                   borderRadius: BorderRadius.circular(16),
                                   border: Border.all(
-                                      color: const Color(0xFFC5A66A),
+                                      color: const Color(0xFFBFC8D3),
                                       width: 2),
                                 ),
                                 child: Text(
@@ -198,7 +198,7 @@ class _SiteTasbihScreenState extends State<SiteTasbihScreen> {
                                     fontSize: 24,
                                     fontWeight: FontWeight.w700,
                                     color: p.isDark
-                                        ? const Color(0xFF0E1A2B)
+                                        ? const Color(0xFF101C2C)
                                         : Colors.white,
                                   ),
                                 ),

@@ -17,7 +17,7 @@ void main() {
   });
 
   test('لون الأساس لكل وضع + الكارت لون واحد', () {
-    expect(MaabPalette.light.primary, const Color(0xFF172B46));
+    expect(MaabPalette.light.primary, const Color(0xFF263D58));
     // كان التوقّع 0xFF3D3E2A وهو نفس surfaceAlt بالحرف: الكارت الأساسي كان
     // بلا أي حدود على خلفية surfaceAlt (١:١). التوقّع نفسه كان غلط.
     expect(MaabPalette.dark.primary, MaabColors.green700);
@@ -49,21 +49,21 @@ void main() {
 
   test('اللوحة الفاتحة مطابقة للوحة المختارة', () {
     const p = MaabPalette.light;
-    expect(p.bg, const Color(0xFFF5F0E6));
+    expect(p.bg, const Color(0xFFF5F7FA));
     expect(p.surface, const Color(0xFFFFFFFF));
-    expect(p.surfaceAlt, const Color(0xFFE7E0D3));
-    expect(p.text, const Color(0xFF263449));
-    expect(p.text2, const Color(0xFF3A4A61));
-    expect(p.goldInk, const Color(0xFF172B46));
+    expect(p.surfaceAlt, const Color(0xFFDCE3EB));
+    expect(p.text, const Color(0xFF101C2C));
+    expect(p.text2, const Color(0xFF263D58));
+    expect(p.goldInk, const Color(0xFF263D58));
   });
 
   test('اللوحة الغامقة مطابقة للوحة المختارة', () {
     const p = MaabPalette.dark;
-    expect(p.bg, const Color(0xFF0E1A2B));
-    expect(p.surface, const Color(0xFF172B46));
-    expect(p.surfaceAlt, const Color(0xFF1E3554));
-    expect(p.text, const Color(0xFFF5F0E6));
-    expect(p.goldInk, const Color(0xFFDDC99D));
+    expect(p.bg, const Color(0xFF101C2C));
+    expect(p.surface, const Color(0xFF1B2E45));
+    expect(p.surfaceAlt, const Color(0xFF2A4258));
+    expect(p.text, const Color(0xFFF5F7FA));
+    expect(p.goldInk, const Color(0xFFDCE3EB));
   });
 
   test('MaabText من غير ألوان مثبّتة (بيستخدم في الوضعين)', () {

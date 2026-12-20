@@ -180,11 +180,11 @@ class _SiteRecitersPageState extends State<SiteRecitersPage> {
   Widget _chip(MaabPalette p, String c) {
     final active = _cat == c;
     final bg = active
-        ? (p.isDark ? const Color(0xFFC5A66A) : const Color(0xFF172B46))
+        ? (p.isDark ? const Color(0xFFBFC8D3) : const Color(0xFF263D58))
         : p.surface;
     final fg = active
-        ? (p.isDark ? const Color(0xFF0E1A2B) : Colors.white)
-        : (p.isDark ? p.text : const Color(0xFF172B46));
+        ? (p.isDark ? const Color(0xFF101C2C) : Colors.white)
+        : (p.isDark ? p.text : const Color(0xFF263D58));
     return GestureDetector(
       onTap: () {
         setState(() => _cat = c);
@@ -197,7 +197,7 @@ class _SiteRecitersPageState extends State<SiteRecitersPage> {
           color: bg,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: active ? const Color(0xFFC5A66A) : p.border,
+            color: active ? const Color(0xFFBFC8D3) : p.border,
           ),
         ),
         child: Align(
@@ -391,7 +391,7 @@ class _SiteRecitersPageState extends State<SiteRecitersPage> {
                             gradient: LinearGradient(
                               begin: Alignment.topRight,
                               end: Alignment.bottomLeft,
-                              colors: [Color(0xFF172B46), Color(0xFFC5A66A)],
+                              colors: [Color(0xFF263D58), Color(0xFFBFC8D3)],
                             ),
                           ),
                           alignment: Alignment.center,
@@ -444,10 +444,10 @@ class _SiteRecitersPageState extends State<SiteRecitersPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                 decoration: BoxDecoration(
                   color: p.isDark
-                      ? const Color(0xFFC5A66A)
-                      : const Color(0xFF172B46),
+                      ? const Color(0xFFBFC8D3)
+                      : const Color(0xFF263D58),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFC5A66A)),
+                  border: Border.all(color: const Color(0xFFBFC8D3)),
                 ),
                 child: Align(
                   alignment: Alignment.center,
@@ -459,7 +459,7 @@ class _SiteRecitersPageState extends State<SiteRecitersPage> {
                       fontFamily: MaabFonts.heading,
                       fontSize: 13.12,
                       fontWeight: FontWeight.w700,
-                      color: p.isDark ? const Color(0xFF0E1A2B) : Colors.white,
+                      color: p.isDark ? const Color(0xFF101C2C) : Colors.white,
                     ),
                   ),
                 ),

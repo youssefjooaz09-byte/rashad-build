@@ -28,12 +28,12 @@ class WpDesign {
 }
 
 const List<WpDesign> kWpDesigns = [
-  WpDesign('كحلي ونجمة', Color(0xFF0E1A2B), Color(0xFF0E1A2B), Color(0xFFC5A66A), 'star'),
-  WpDesign('بنفسجي وأقواس', Color(0xFF0E1A2B), Color(0xFF0E1A2B), Color(0xFFDDC99D), 'arch'),
-  WpDesign('دوائر ذهبية', Color(0xFF0E1A2B), Color(0xFF0E1A2B), Color(0xFFD8B65C), 'circ'),
-  WpDesign('غروب', Color(0xFF0E1A2B), Color(0xFFA0602A), Color(0xFFF0D38A), 'dots'),
+  WpDesign('كحلي ونجمة', Color(0xFF101C2C), Color(0xFF101C2C), Color(0xFFBFC8D3), 'star'),
+  WpDesign('بنفسجي وأقواس', Color(0xFF101C2C), Color(0xFF101C2C), Color(0xFFDCE3EB), 'arch'),
+  WpDesign('دوائر ذهبية', Color(0xFF101C2C), Color(0xFF101C2C), Color(0xFFD8B65C), 'circ'),
+  WpDesign('غروب', Color(0xFF101C2C), Color(0xFFA0602A), Color(0xFFF0D38A), 'dots'),
   WpDesign('ورق فاتح', Color(0xFFF7F0DE), Color(0xFFEADFC0), Color(0xFF8A6D1F), 'star'),
-  WpDesign('كحلي هادئ', Color(0xFF0E1A2B), Color(0xFF0E1A2B), Color(0xFFC5A66A), 'none'),
+  WpDesign('كحلي هادئ', Color(0xFF101C2C), Color(0xFF101C2C), Color(0xFFBFC8D3), 'none'),
 ];
 
 /// «مركز الخلفيات الإسلامية» بنفس صفحة الموقع: خلفية (تصميم أو صورة مسجد أو
@@ -78,9 +78,9 @@ class _SiteWallpaperScreenState extends State<SiteWallpaperScreen> {
 
   static const _colors = <String, Color>{
     'أبيض': Color(0xFFFFFFFF),
-    'ذهبي': Color(0xFFC5A66A),
-    'كريمي': Color(0xFFF5F0E6),
-    'كحلي': Color(0xFF172B46),
+    'ذهبي': Color(0xFFBFC8D3),
+    'كريمي': Color(0xFFF5F7FA),
+    'كحلي': Color(0xFF263D58),
   };
 
   @override
@@ -370,10 +370,10 @@ class _SiteWallpaperScreenState extends State<SiteWallpaperScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: _colorIndex == i ? const Color(0xFF172B46) : p.surface,
+                      color: _colorIndex == i ? const Color(0xFF263D58) : p.surface,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: _colorIndex == i ? const Color(0xFFC5A66A) : p.border,
+                        color: _colorIndex == i ? const Color(0xFFBFC8D3) : p.border,
                       ),
                     ),
                     child: Text(
@@ -397,9 +397,9 @@ class _SiteWallpaperScreenState extends State<SiteWallpaperScreen> {
               height: 52,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: p.isDark ? const Color(0xFFC5A66A) : const Color(0xFF172B46),
+                color: p.isDark ? const Color(0xFFBFC8D3) : const Color(0xFF263D58),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFC5A66A)),
+                border: Border.all(color: const Color(0xFFBFC8D3)),
               ),
               child: Text(
                 _busy ? 'بنحفظ…' : 'حفظ الصورة',
@@ -407,7 +407,7 @@ class _SiteWallpaperScreenState extends State<SiteWallpaperScreen> {
                   fontFamily: MaabFonts.heading,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: p.isDark ? const Color(0xFF0E1A2B) : Colors.white,
+                  color: p.isDark ? const Color(0xFF101C2C) : Colors.white,
                 ),
               ),
             ),
@@ -578,7 +578,7 @@ class _SiteWallpaperScreenState extends State<SiteWallpaperScreen> {
           decoration: BoxDecoration(
             color: p.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: on ? const Color(0xFFC5A66A) : p.border, width: on ? 2 : 1),
+            border: Border.all(color: on ? const Color(0xFFBFC8D3) : p.border, width: on ? 2 : 1),
           ),
           child: Column(
             children: [
