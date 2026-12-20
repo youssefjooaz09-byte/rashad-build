@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'extra_repo.dart';
 
-/// جذر ملفات البيانات على موقع رشاد. دروس الحويني وحسان تُحمَّل من هنا وقت
+/// جذر ملفات البيانات على موقع مآب. دروس الحويني وحسان تُحمَّل من هنا وقت
 /// التشغيل ولا تُضمَّن في التطبيق.
 const String kSiteData =
     'https://youssefjooaz09-byte.github.io/amal-liakhirtak/data/';

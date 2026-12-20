@@ -109,7 +109,7 @@ class AudioController extends ChangeNotifier {
         id: it.id,
         title: it.title,
         artist: it.subtitle,
-        album: 'رشاد',
+        album: 'مآب',
       );
 
   Future<AudioSource> _source(AudioItem it) async {

@@ -439,7 +439,7 @@ class AppState extends ChangeNotifier {
     // علامة التطبيق لازم تكون موجودة وصح، وإلا ده ملف حد تاني وبنرفضه بدل
     // ما نكتب فوق إعدادات المستخدم.
     if (data['__app'] != 'basair') {
-      throw const FormatException('الملف مش نسخة احتياطية من رشاد');
+      throw const FormatException('الملف مش نسخة احتياطية من مآب');
     }
     // نسخة الملف: التطبيق بيفهم النسخة ١. ملف أحدث بيترفض بدل ما يتكتب نصّه
     // ويضيّع إعدادات المستخدم.
@@ -448,7 +448,7 @@ class AppState extends ChangeNotifier {
       throw const FormatException('نسخة الملف أحدث من اللي التطبيق بيعرفها');
     }
     // مدى كل مفتاح رقمي: فحص __app بيمنع ملف تطبيق تاني، لكنه مش بيمنع
-    // ملف رشاد نفسه فيه قيمة تالفة (quranScale: 999). بنحصرها هنا كمان،
+    // ملف مآب نفسه فيه قيمة تالفة (quranScale: 999). بنحصرها هنا كمان،
     // مش بس في الـgetters، عشان القيمة الغلط ما تفضلش متخزّنة.
     const doubleKeys = {'quranScale', 'adhkarScale', 'qisasSpeed'};
     // مش const لأن cityIndex بيحسب آخر مدينة من kCities.length.

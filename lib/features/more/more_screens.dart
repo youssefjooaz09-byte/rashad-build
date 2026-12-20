@@ -486,14 +486,14 @@ class ShareScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const text = 'حمّل تطبيق رشاد\n$kApkUrl';
+    const text = 'حمّل تطبيق مآب\n$kApkUrl';
     return Scaffold(
       appBar: MaabGreenAppBar(title: 'شارك التطبيق'),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
         children: [
           Text(
-            'ساعد غيرك يستفيد: ابعت رشاد لأهلك وأصحابك.',
+            'ساعد غيرك يستفيد: ابعت مآب لأهلك وأصحابك.',
             style: theme.textTheme.bodyMedium?.copyWith(height: 1.8),
           ),
           const SizedBox(height: 18),

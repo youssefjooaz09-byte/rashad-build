@@ -93,19 +93,19 @@ class BgUpdate {
         ?.createNotificationChannel(
           const AndroidNotificationChannel(
             kUpdateChannelId,
-            'تحديثات رشاد',
+            'تحديثات مآب',
             description: 'إشعار عند صدور نسخة جديدة من التطبيق',
             importance: Importance.defaultImportance,
           ),
         );
     await plugin.show(
       id: kUpdateNotificationId,
-      title: 'فيه نسخة جديدة من رشاد',
+      title: 'فيه نسخة جديدة من مآب',
       body: 'الإصدار ${info.version} جاهز. افتح التطبيق لتحميله.',
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           kUpdateChannelId,
-          'تحديثات رشاد',
+          'تحديثات مآب',
           channelDescription: 'إشعار عند صدور نسخة جديدة من التطبيق',
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,

@@ -452,7 +452,7 @@ class SettingsScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('رشاد', style: theme.textTheme.headlineSmall),
+                          Text('مآب', style: theme.textTheme.headlineSmall),
                           FutureBuilder(
                             future: Updater.installed(),
                             builder: (context, snap) => Text(
@@ -495,7 +495,7 @@ class SettingsScreen extends StatelessWidget {
                     onPressed: () =>
                         openUrl(context, kSiteUrl, fail: 'تعذّر فتح الموقع'),
                     icon: const Icon(Icons.public_rounded, size: 18),
-                    label: const Text('زور موقع رشاد'),
+                    label: const Text('زور موقع مآب'),
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
@@ -537,7 +537,7 @@ class SettingsScreen extends StatelessWidget {
         await showMaabUpdatePrompt(context, r.info!);
       case UpdateCheckResult.upToDate:
         messenger.showSnackBar(
-          const SnackBar(content: Text('أنت على أحدث نسخة من رشاد')),
+          const SnackBar(content: Text('أنت على أحدث نسخة من مآب')),
         );
       case UpdateCheckResult.failed:
         messenger.showSnackBar(
@@ -647,7 +647,7 @@ class _ProfileHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'رشاد',
+                  'مآب',
                   style: tt.titleLarge?.copyWith(
                     fontFamily: MaabFonts.brand,
                     color: p.text,

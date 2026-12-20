@@ -518,7 +518,7 @@ class _WordmarkBanner extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Text(
-                  'رشاد',
+                  'مآب',
                   style: TextStyle(
                     fontFamily: MaabFonts.brand,
                     fontSize: 38,

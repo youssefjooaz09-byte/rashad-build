@@ -46,6 +46,10 @@ class UpdateInfo {
 }
 
 class Updater {
+  /// «لاحقاً» بتقفل التنبيه للجلسة دي بس: التطبيق بيسأل تاني في كل فتحة
+  /// طول ما فيه نسخة أحدث متاحة. مش متخزّنة على الجهاز عن قصد.
+  static bool dismissedThisRun = false;
+
   Updater._();
 
   static Future<({String name, int code})> installed() async {

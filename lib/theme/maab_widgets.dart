@@ -940,7 +940,11 @@ Future<void> showMaabUpdatePrompt(BuildContext context, UpdateInfo info) async {
           ),
         );
       },
-      onLater: () => Navigator.of(dialogContext).pop(),
+      onLater: () {
+        // مقفول للجلسة دي بس؛ الفتحة الجاية التنبيه يرجع تاني.
+        Updater.dismissedThisRun = true;
+        Navigator.of(dialogContext).pop();
+      },
     ),
   );
 }
@@ -968,7 +972,7 @@ class MaabUpdatePrompt extends StatelessWidget {
       backgroundColor: p.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       icon: Icon(Icons.system_update_rounded, color: p.goldInk, size: 28),
-      title: const Text('نسخة جديدة من رشاد', textAlign: TextAlign.center),
+      title: const Text('نسخة جديدة من مآب', textAlign: TextAlign.center),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1009,8 +1013,8 @@ class MaabUpdatePrompt extends StatelessWidget {
       ),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
-        TextButton(onPressed: onLater, child: const Text('لاحقًا')),
-        FilledButton(onPressed: onDownload, child: const Text('نزّل التحديث')),
+        TextButton(onPressed: onLater, child: const Text('لاحقاً')),
+        FilledButton(onPressed: onDownload, child: const Text('تحديث الآن')),
       ],
     );
   }

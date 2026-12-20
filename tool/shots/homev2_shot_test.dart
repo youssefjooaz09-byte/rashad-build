@@ -60,7 +60,7 @@ void main() {
   });
 
   Future<void> shot(WidgetTester t, String name, bool dark) async {
-    t.view.physicalSize = const Size(1170, 2532); // iPhone 13 Pro
+    t.view.physicalSize = const Size(1170, 4200); // 390x1400 — رندر طويل
     t.view.devicePixelRatio = 3.0;
     addTearDown(t.view.reset);
     D.apply(dark);
@@ -78,7 +78,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     await t.runAsync(() async {
       await precacheImage(
-        const AssetImage('assets/img/hero_v2.jpg'),
+        const AssetImage('assets/img/hero_ref.jpg'),
         t.element(find.byType(HomeV2Screen)),
       );
       await precacheImage(

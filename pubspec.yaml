@@ -57,6 +57,7 @@ flutter:
     - assets/img/sec/
     - assets/img/site_logo.png
     - assets/img/hero_v2.jpg
+    - assets/img/hero_ref.jpg
     - assets/img/site_crescent.png
     - assets/img/nav_home.png
     - assets/img/nav_quran.png

@@ -27,8 +27,8 @@ class Backup {
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(file.path, mimeType: 'application/json')],
-        subject: 'نسخة احتياطية — رشاد',
-        text: 'نسخة احتياطية من تقدّمك في تطبيق رشاد',
+        subject: 'نسخة احتياطية — مآب',
+        text: 'نسخة احتياطية من تقدّمك في تطبيق مآب',
       ),
     );
     return file.path;
@@ -44,7 +44,7 @@ class Backup {
     final raw = await File(path).readAsString();
     final data = jsonDecode(raw);
     if (data is! Map<String, dynamic>) {
-      throw const FormatException('الملف مش نسخة احتياطية من رشاد');
+      throw const FormatException('الملف مش نسخة احتياطية من مآب');
     }
     return state.importData(data);
   }

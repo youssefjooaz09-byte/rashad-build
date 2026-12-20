@@ -91,12 +91,10 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       // الفحص بيصمت تمامًا عند أي خطأ أو انقطاع نت، وبيسأل مرة واحدة بس.
       final info = await Updater.pending() ?? await Updater.checkDaily();
       if (info == null || !mounted) return;
-      if (await Updater.promptedBefore(info.build)) return;
+      // «لاحقاً» بتقفل التنبيه للجلسة دي بس — الفتحة الجاية بتسأل تاني.
+      if (Updater.dismissedThisRun) return;
       if (!mounted) return;
-      // العلامة بتتكتب بعد ما التنبيه يظهر فعلًا: لو الديالوج ما ظهرش لأي
-      // سبب، النسخة ما تتسجّلش كـ«اتسأل عنها» وتفضل الفرصة مفتوحة.
       await showMaabUpdatePrompt(context, info);
-      await Updater.markPrompted(info.build);
     } finally {
       _prompting = false;
     }

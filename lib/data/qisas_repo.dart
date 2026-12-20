@@ -29,7 +29,7 @@ class QisasPart {
   const QisasPart({required this.index, required this.url, required this.seconds, required this.text});
 
   final int index;
-  /// رابط الصوت على موقع رشاد (بث مباشر، بدون تضمين في التطبيق).
+  /// رابط الصوت على موقع مآب (بث مباشر، بدون تضمين في التطبيق).
   final String url;
   final int seconds;
   final String text;

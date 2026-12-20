@@ -9,7 +9,7 @@ class S {
   String t(String key) => _ar[key] ?? key;
 
   static const Map<String, String> _ar = {
-    'app.name': 'رشاد',
+    'app.name': 'مآب',
     'app.tagline': 'طريقك للعلم والذكر والعمل الصالح',
     'nav.home': 'الرئيسية',
     'nav.quran': 'القرآن',

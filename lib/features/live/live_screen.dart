@@ -52,7 +52,7 @@ class LiveScreen extends StatelessWidget {
             const SizedBox(height: 12),
           ],
           Text(
-            'المصدر: ${kLiveStreams.first.sourceName}. رشاد مش بيسجّل البث ولا بيحفظه، '
+            'المصدر: ${kLiveStreams.first.sourceName}. مآب مش بيسجّل البث ولا بيحفظه، '
             'وبيعرضه زي ما هو من القناة.',
             style: theme.textTheme.labelSmall?.copyWith(height: 1.7),
           ),

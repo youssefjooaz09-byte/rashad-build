@@ -124,15 +124,19 @@ void main() {
     expect(calls, 2);
   });
 
-  test('التنبيه بيظهر مرة واحدة لكل رقم نسخة', () async {
-    expect(await Updater.promptedBefore(75), isFalse);
-    await Updater.markPrompted(75);
-    expect(await Updater.promptedBefore(75), isTrue);
-    // نسخة أحدث من اللي اتسأل عنها → تنبيه تاني مسموح.
-    expect(await Updater.promptedBefore(76), isFalse);
+  test('«لاحقاً» بتقفل التنبيه للجلسة دي بس، مش على الجهاز', () async {
+    // التنبيه بيتكرر في كل فتحة طول ما فيه نسخة أحدث، فمفيش علامة متخزّنة.
+    expect(Updater.dismissedThisRun, isFalse);
+    Updater.dismissedThisRun = true;
+    expect(Updater.dismissedThisRun, isTrue);
+    // الجلسة الجديدة = العملية الجديدة: القيمة بترجع false من نفسها.
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getInt(kPromptedCodeKey) ?? 0, 0,
+        reason: 'مفيش علامة «اتسأل» متخزّنة على الجهاز');
+    Updater.dismissedThisRun = false;
   });
 
-  testWidgets('التنبيه فيه زرارين: تنزيل أو لاحقًا', (tester) async {
+  testWidgets('التنبيه فيه زرارين: تحديث الآن أو لاحقاً', (tester) async {
     var downloaded = 0;
     var later = 0;
     const info = UpdateInfo(version: '1.16.25', build: 75, url: kApkUrl);
@@ -147,13 +151,13 @@ void main() {
         ),
       ),
     );
-    expect(find.text('نسخة جديدة من رشاد'), findsOneWidget);
+    expect(find.text('نسخة جديدة من مآب'), findsOneWidget);
     expect(find.textContaining('1.16.25'), findsOneWidget);
-    await tester.tap(find.text('نزّل التحديث'));
+    await tester.tap(find.text('تحديث الآن'));
     await tester.pump();
     expect(downloaded, 1);
     expect(later, 0);
-    await tester.tap(find.text('لاحقًا'));
+    await tester.tap(find.text('لاحقاً'));
     await tester.pump();
     expect(later, 1);
   });

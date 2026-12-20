@@ -313,7 +313,7 @@ class SiteAyahCard extends StatelessWidget {
 
 
 // ------------------------------------------------------------ كارت التطبيق
-/// `.dlbox` — كارت «تطبيق رشاد لأندرويد». في التطبيق وظيفته إنه يفتح صفحة
+/// `.dlbox` — كارت «تطبيق مآب لأندرويد». في التطبيق وظيفته إنه يفتح صفحة
 /// تحديث/تنزيل التطبيق نفسها (نفس صفحة الموقع basair).
 class SiteDlBox extends StatefulWidget {
   const SiteDlBox({super.key});
@@ -353,7 +353,7 @@ class _SiteDlBoxState extends State<SiteDlBox> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'تطبيق رشاد لأندرويد',
+            'تطبيق مآب لأندرويد',
             style: TextStyle(
               fontFamily: MaabFonts.scripture,
               fontSize: 18.4,

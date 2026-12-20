@@ -619,7 +619,7 @@ class CardsScreen extends StatelessWidget {
     final hText = hadith?['text']?.toString() ?? '';
     final hSrc = hadith?['source']?.toString() ?? hadith?['book']?.toString() ?? '';
     final ayahText = '﴿${ayah.ayah.text}﴾\n${ayah.surah.shortName} — الآية ${ar(ayah.ayah.n)}';
-    final shareText = '$ayahText\n\n$hText\n$hSrc\n\nمن تطبيق رشاد';
+    final shareText = '$ayahText\n\n$hText\n$hSrc\n\nمن تطبيق مآب';
 
     return Scaffold(
       appBar: MaabGreenAppBar(title: 'بطاقات يومية'),

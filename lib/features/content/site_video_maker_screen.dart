@@ -278,7 +278,7 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
         'color': _colors.values.elementAt(_colorIndex),
         'goldFrame': _frame,
         'effect': _fx.indexOf(_fxLabel),
-        'header': 'رشاد',
+        'header': 'مآب',
         'footer': '',
         'scene': scenePath,
         'opacity': _opacity,
@@ -507,7 +507,7 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
                                   onPressed: () => SharePlus.instance.share(
                                     ShareParams(
                                       files: [XFile(_lastPath!)],
-                                      text: 'فيديو من رشاد',
+                                      text: 'فيديو من مآب',
                                     ),
                                   ),
                                   icon: const Icon(Icons.ios_share, size: 18),

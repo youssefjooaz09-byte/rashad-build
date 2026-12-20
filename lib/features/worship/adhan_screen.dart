@@ -104,7 +104,7 @@ class AdhanScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            chosen?.name ?? 'تنبيه رشاد الافتراضي',
+                            chosen?.name ?? 'تنبيه مآب الافتراضي',
                             style: tt.titleLarge?.copyWith(color: p.onGreen),
                           ),
                           // نص ثانوي فوق البطاقة الخضراء الغامقة: كريمي شفاف مش muted.

@@ -145,117 +145,135 @@ class _Hero extends StatelessWidget {
     final top = MediaQuery.of(context).padding.top;
     return SizedBox(
       height: 430,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // الصورة بتتحوّل لدرجات الكحلي (Midnight) قبل أي تدرّج فوقها
-          ColorFiltered(
-            colorFilter: ColorFilter.mode(MaabColors.green700, BlendMode.color),
-            child: Image.asset('assets/img/hero_v2.jpg', fit: BoxFit.cover),
-          ),
-          // ليلة: تحويل الصورة لدرجات الكحلي (Midnight) مع الحفاظ على تفاصيل المسجد
-          ColoredBox(color: MaabColors.green900.withValues(alpha: 0.62)),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  MaabColors.green900.withValues(alpha: 0.55),
-                  MaabColors.green900.withValues(alpha: 0.35),
-                  MaabColors.green900.withValues(alpha: 0.75),
-                  p.bg,
-                ],
-                stops: const [0, 0.4, 0.78, 1],
-              ),
-            ),
-          ),
-          Positioned(
-            top: 62,
-            left: 26,
-            child: IgnorePointer(
-              child: Opacity(
-                opacity: 0.9,
-                child: Image.asset(
-                  'assets/img/site_crescent.png',
-                  width: 78,
-                  height: 78,
-                  color: MaabColors.gold500,
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(top: top + 6, left: 16, right: 16),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    _RoundIcon(
-                      icon: Symbols.search,
-                      onTap: onSearch,
-                      label: 'بحث',
-                    ),
-                    const Spacer(),
-                    _RoundIcon(
-                      icon: Symbols.notifications,
-                      onTap: onBell,
-                      label: 'التنبيهات',
-                    ),
+      child: ClipRect(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // سماء ليلية كحلية بتدرّج
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    MaabColors.green900,
+                    MaabColors.green700,
+                    MaabColors.green900,
                   ],
+                  stops: const [0, 0.55, 1],
                 ),
-                const SizedBox(height: 18),
-                Text(
-                  'مآب',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: MaabFonts.brand,
-                    fontSize: 40,
-                    height: 1.1,
-                    color: MaabColors.onGreen,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  "MA'AB",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: MaabFonts.heading,
-                    fontSize: 11,
-                    letterSpacing: 4,
-                    color: MaabColors.gold500,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  'مرحبًا بك في مآب',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: MaabFonts.heading,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                    color: MaabColors.onGreen,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'مساحتك اليومية للطمأنينة',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: MaabFonts.ui,
-                    fontSize: 13,
-                    color: MaabColors.gold400,
-                  ),
-                ),
-                const SizedBox(height: 26),
-              ],
+              ),
             ),
-          ),
-        ],
+            // المسجد من الصورة المرجعية، بذوبان ناعم في السماء
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 250,
+              child: ShaderMask(
+                shaderCallback: (r) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Colors.black87, Colors.black],
+                  stops: [0, 0.45, 1],
+                ).createShader(r),
+                blendMode: BlendMode.dstIn,
+                child: Image.asset('assets/img/hero_ref.jpg', fit: BoxFit.cover),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: top + 6, left: 16, right: 16),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      _RoundIcon(
+                        icon: Symbols.search,
+                        onTap: onSearch,
+                        label: 'بحث',
+                      ),
+                      const Spacer(),
+                      _RoundIcon(
+                        icon: Symbols.notifications,
+                        onTap: onBell,
+                        label: 'التنبيهات',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Symbols.nightlight_round,
+                        size: 32,
+                        color: MaabColors.gold500,
+                      ),
+                      const SizedBox(width: 10),
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'مآب',
+                            style: TextStyle(
+                              fontFamily: MaabFonts.brand,
+                              fontSize: 38,
+                              height: 1.1,
+                              color: MaabColors.onGreen,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            "MA'AB",
+                            style: TextStyle(
+                              fontFamily: MaabFonts.heading,
+                              fontSize: 11,
+                              letterSpacing: 4,
+                              color: MaabColors.gold500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Text(
+                    'مرحبًا بك في مآب',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: MaabFonts.heading,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: MaabColors.onGreen,
+                      shadows: const [
+                        Shadow(blurRadius: 12, color: Color(0xAA101C2C)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'مساحتك اليومية للطمأنينة',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: MaabFonts.ui,
+                      fontSize: 13,
+                      color: MaabColors.gold400,
+                      shadows: const [
+                        Shadow(blurRadius: 10, color: Color(0x99101C2C)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 26),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
+
 
 class _RoundIcon extends StatelessWidget {
   const _RoundIcon({required this.icon, required this.onTap, required this.label});
@@ -370,7 +388,7 @@ class _NextPrayerCard extends StatelessWidget {
               child: ColorFiltered(
                 colorFilter:
                     ColorFilter.mode(MaabColors.green700, BlendMode.color),
-                child: Image.asset('assets/img/hero_v2.jpg', fit: BoxFit.cover),
+                child: Image.asset('assets/img/hero_ref.jpg', fit: BoxFit.cover),
               ),
             ),
             Positioned.fill(
@@ -685,7 +703,6 @@ class _NavBar extends StatelessWidget {
       (Symbols.school, 'التعلم', onLearn, false),
       (Symbols.more_horiz, 'المزيد', onMore, false),
     ];
-    final active = p.isDark ? MaabColors.gold500 : MaabColors.green700;
     return Container(
       decoration: BoxDecoration(
         color: p.surface,
@@ -701,26 +718,49 @@ class _NavBar extends StatelessWidget {
                 Expanded(
                   child: InkResponse(
                     onTap: it.$3,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          it.$1,
-                          size: 22,
-                          color: it.$4 ? active : p.muted,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
+                        decoration: it.$4
+                            ? BoxDecoration(
+                                color: p.isDark
+                                    ? MaabColors.onGreen
+                                    : MaabColors.green700,
+                                borderRadius: BorderRadius.circular(18),
+                              )
+                            : null,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              it.$1,
+                              size: 21,
+                              color: it.$4
+                                  ? (p.isDark
+                                      ? MaabColors.green900
+                                      : MaabColors.onGreen)
+                                  : p.muted,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              it.$2,
+                              style: TextStyle(
+                                fontFamily: MaabFonts.ui,
+                                fontSize: 10.5,
+                                fontWeight: it.$4
+                                    ? FontWeight.w700
+                                    : FontWeight.w400,
+                                color: it.$4
+                                    ? (p.isDark
+                                        ? MaabColors.green900
+                                        : MaabColors.onGreen)
+                                    : p.muted,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 3),
-                        Text(
-                          it.$2,
-                          style: TextStyle(
-                            fontFamily: MaabFonts.ui,
-                            fontSize: 10.5,
-                            fontWeight:
-                                it.$4 ? FontWeight.w700 : FontWeight.w400,
-                            color: it.$4 ? active : p.muted,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),

@@ -433,7 +433,7 @@ class _SiteWallpaperScreenState extends State<SiteWallpaperScreen> {
                     alignment: Alignment.centerLeft,
                     child: TextButton.icon(
                       onPressed: () => SharePlus.instance.share(
-                        ShareParams(files: [XFile(_saved!)], text: 'خلفية من رشاد'),
+                        ShareParams(files: [XFile(_saved!)], text: 'خلفية من مآب'),
                       ),
                       icon: const Icon(Icons.ios_share, size: 18),
                       label: const Text('مشاركة / فتح الصورة'),

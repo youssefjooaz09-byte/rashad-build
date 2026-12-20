@@ -57,7 +57,7 @@ class _BasairAppState extends State<BasairApp> with WidgetsBindingObserver {
           T.apply(isDark);
           return MaterialApp(
             navigatorKey: miniNavKey,
-            title: 'رشاد',
+            title: 'مآب',
             debugShowCheckedModeBanner: false,
             locale: const Locale('ar'),
             supportedLocales: const [Locale('ar')],

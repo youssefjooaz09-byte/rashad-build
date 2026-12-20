@@ -109,7 +109,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
       }
       return;
     }
-    await Reminders.i.showNow('رشاد', 'هذا إشعار تجريبي — التذكيرات تعمل على جهازك');
+    await Reminders.i.showNow('مآب', 'هذا إشعار تجريبي — التذكيرات تعمل على جهازك');
     await Reminders.i.rescheduleAll(state);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تم إرسال إشعار تجريبي')));

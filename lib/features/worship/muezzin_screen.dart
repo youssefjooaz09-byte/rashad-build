@@ -108,7 +108,7 @@ class _AlarmVolumeCardState extends State<AlarmVolumeCard>
               } catch (_) {}
             },
             icon: Icon(Icons.battery_saver_rounded, color: p.goldInk),
-            label: const Text('استثناء رشاد من توفير البطارية'),
+            label: const Text('استثناء مآب من توفير البطارية'),
           ),
         ],
       ),
@@ -116,7 +116,7 @@ class _AlarmVolumeCardState extends State<AlarmVolumeCard>
   }
 }
 
-String _adhanName(String id) => adhanById(id)?.name ?? 'تنبيه رشاد الافتراضي';
+String _adhanName(String id) => adhanById(id)?.name ?? 'تنبيه مآب الافتراضي';
 
 const _modeLabel = {
   'full': 'أذان كامل',

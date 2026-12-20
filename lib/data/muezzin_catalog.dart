@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'adhan_library.dart';
 
-/// مصدر الكتالوج البعيد: ملف JSON على موقع رشاد. يُضاف مؤذنون جدد بتعديل
+/// مصدر الكتالوج البعيد: ملف JSON على موقع مآب. يُضاف مؤذنون جدد بتعديل
 /// الملف فقط دون إعادة بناء التطبيق. كل عنصر يلزمه ترخيص ومصدر، وإلا يُتجاهل.
 const String kMuezzinCatalogUrl = 'https://youssefjooaz09-byte.github.io/amal-liakhirtak/data/muezzin.json';
 

@@ -7,7 +7,7 @@ import '../../theme/maab_theme.dart';
 
 /// هيدر الرئيسية — نسخة من `header.top` في الموقع (css/style.css).
 ///
-/// الصف الأول: زرّ القائمة ☰ + شعار «رشاد» (نفس صورة الموقع). الصف التاني:
+/// الصف الأول: زرّ القائمة ☰ + شعار «مآب» (نفس صورة الموقع). الصف التاني:
 /// مربّع البحث بنصّه الحرفي + زرّ الوضع الليلي. زرّ EN متعمّد إنه ما ينقلش
 /// (قرار المالك: عيوب الموقع ما تتنقلش).
 class SiteHeader extends StatelessWidget {
@@ -208,7 +208,7 @@ class SiteHero extends StatelessWidget {
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                        'RASHAD · منصة إسلامية مجانية',
+                        "MA'AB · منصة إسلامية مجانية",
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -229,7 +229,7 @@ class SiteHero extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(
-                    'رشاد',
+                    'مآب',
                     style: const TextStyle(
                       fontFamily: 'Amiri',
                       fontSize: 67.2,

@@ -227,7 +227,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
         children: [
-          Text('رشاد', style: MaabText.wordmark.copyWith(color: MaabTheme.paletteOf(context).goldInk)),
+          Text('مآب', style: MaabText.wordmark.copyWith(color: MaabTheme.paletteOf(context).goldInk)),
           const Spacer(),
           _IconButton(
             pal: pal,

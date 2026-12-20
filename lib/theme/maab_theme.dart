@@ -1,5 +1,5 @@
 // ============================================================================
-//  رشاد — نظام التصميم / Design tokens
+//  مآب — نظام التصميم / Design tokens
 //  ملف جاهز للنسخ إلى lib/theme/maab_theme.dart
 //  الخطوط: IBM Plex Sans Arabic (واجهة)، Amiri (قرآن/حديث/دعاء)، Aref Ruqaa (الشعار)
 //  الأيقونات: Material Symbols Outlined
@@ -117,7 +117,7 @@ class MaabText {
   // مثبّت (ink/gold600) بيبان غلط في الغامق. كل استخدام بيلوّن من اللوحة
   // بـ copyWith(color: pal.…) أو بيورّث لون النصّ المحيط.
 
-  /// «رشاد» في الشعار
+  /// «مآب» في الشعار
   static const wordmark = TextStyle(
     fontFamily: MaabFonts.brand,
     fontFamilyFallback: const ['Amiri', 'QuranMushaf'],

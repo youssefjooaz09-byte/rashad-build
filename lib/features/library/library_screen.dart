@@ -104,7 +104,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       (icon: Icons.photo_library_rounded, title: 'معرض صور المساجد', subtitle: 'صور بترخيص حر', open: () => const MosquesScreen()),
       (icon: Icons.mic_rounded, title: 'سجّل تلاوتك', subtitle: 'سجّل بصوتك بمؤثرات، كله على جهازك', open: () => const RecordScreen()),
       (icon: Icons.gavel_rounded, title: 'فقه العبادات', subtitle: 'طهارة وصلاة وصيام وزكاة وحج بمصادرها', open: () => const FiqhScreen(title: 'فقه العبادات', needles: ['الطهارة', 'الصلاة', 'الصوم', 'الزكاة', 'الحج والعمرة', 'العبادات'])),
-      (icon: Icons.movie_creation_rounded, title: 'صانع الفيديو', subtitle: 'آية على خلفية رشاد في فيديو رأسي', open: () => const SiteVideoMakerScreen()),
+      (icon: Icons.movie_creation_rounded, title: 'صانع الفيديو', subtitle: 'آية على خلفية مآب في فيديو رأسي', open: () => const SiteVideoMakerScreen()),
       (icon: Icons.psychology_rounded, title: 'تسميع الحفظ', subtitle: 'سمّع من حفظك والتطبيق يقارن', open: () => const TasmeeScreen()),
       (icon: Icons.flag_rounded, title: 'رحلة ختم القرآن', subtitle: 'خطة يومية حتى الختم', open: () => const KhatmScreen()),
       (icon: Icons.checklist_rounded, title: 'ورد يومي', subtitle: 'وردك الثابت كل يوم', open: () => const WirdScreen()),

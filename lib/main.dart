@@ -211,7 +211,7 @@ class _BootState extends State<_Boot> {
                     children: [
                       // شعار التطبيق من أول لحظة، بدل دايرة تحميل فاضية.
                       Text(
-                        'رشاد',
+                        'مآب',
                         style: TextStyle(
                           fontFamily: MaabFonts.brand,
                           fontSize: 40,

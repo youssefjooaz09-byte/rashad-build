@@ -35,7 +35,7 @@ class _SiteReportScreenState extends State<SiteReportScreen> {
     super.dispose();
   }
 
-  String get _message => 'إبلاغ عن خطأ في موقع «رشاد»\n'
+  String get _message => 'إبلاغ عن خطأ في موقع «مآب»\n'
       'النوع: $_kind\n'
       'الموضع: ${_where.text.trim().isEmpty ? '-' : _where.text.trim()}\n'
       'التفاصيل: ${_what.text.trim().isEmpty ? '-' : _what.text.trim()}\n'

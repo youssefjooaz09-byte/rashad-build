@@ -13,7 +13,7 @@ class AyahAudio {
 
   /// مجلد everyayah لكل شيخ عنده ملفات آية-بآية.
   static const folders = <String, String>{
-    // الأربعة اللي بيشغّل بيهم موقع رشاد آية بآية (js/p7.js: VR)،
+    // الأربعة اللي بيشغّل بيهم موقع مآب آية بآية (js/p7.js: VR)،
     // وكل رابط منهم اتفحص فعليًا ورجّع 200.
     'yasser-dosari': 'Yasser_Ad-Dussary_128kbps',
     'mahmoud-husary': 'Husary_128kbps',

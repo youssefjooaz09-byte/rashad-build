@@ -486,7 +486,7 @@ class Reminders {
   NotificationDetails get _details => const NotificationDetails(
     android: AndroidNotificationDetails(
       kRemindersChannelId,
-      'تذكيرات رشاد',
+      'تذكيرات مآب',
       channelDescription: 'أذكار وورد القرآن وتذكيرات يومية',
       importance: Importance.high,
       priority: Priority.high,
@@ -955,7 +955,7 @@ class Reminders {
       await android.createNotificationChannel(
         const AndroidNotificationChannel(
           kRemindersChannelId,
-          'تذكيرات رشاد',
+          'تذكيرات مآب',
           description: 'أذكار وورد القرآن وتذكيرات يومية',
           importance: Importance.high,
         ),
