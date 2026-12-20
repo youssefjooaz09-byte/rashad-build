@@ -18,7 +18,11 @@ import 'package:basair/features/hadith/hadith_screen.dart';
 import 'package:basair/features/more/all_sections_screen.dart';
 import 'package:basair/features/content/favourites_screen.dart';
 import 'package:basair/features/content/fiqh_screen.dart';
+import 'package:basair/features/content/fatwa_screen.dart';
+import 'package:basair/features/content/glossary_screen.dart';
 import 'package:basair/features/content/names_screen.dart';
+import 'package:basair/features/content/sahaba_screen.dart';
+import 'package:basair/features/content/topics_screen.dart';
 import 'package:basair/features/content/sirah_screen.dart';
 import 'package:basair/features/library/library_screen.dart' show GalleryScreen;
 import 'package:basair/features/qisas/qisas_kitab_screen.dart';
@@ -76,6 +80,7 @@ void main() {
     await AdhkarRepo.i.load();
     QisasRepo.allowRemote = false;
     await QisasRepo.i.load();
+    await SahabaData.load();
     await _loadFonts();
     // path_provider مش موجود في بيئة الاختبار — نرجّع مسار مؤقت.
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -135,6 +140,10 @@ void main() {
     testWidgets('أسماء الله $tag', (t) => shot(t, 'names_$tag', dark, const NamesScreen()));
     testWidgets('السيرة $tag', (t) => shot(t, 'seerah_$tag', dark, const SeerahScreen()));
     testWidgets('الصور $tag', (t) => shot(t, 'gallery_$tag', dark, const GalleryScreen()));
+    testWidgets('الصحابة $tag', (t) => shot(t, 'sahaba_$tag', dark, const SahabaScreen()));
+    testWidgets('الفتاوى $tag', (t) => shot(t, 'fatwa_$tag', dark, const FatwaScreen()));
+    testWidgets('المواضيع $tag', (t) => shot(t, 'topics_$tag', dark, const TopicsScreen()));
+    testWidgets('المصطلحات $tag', (t) => shot(t, 'glossary_$tag', dark, const GlossaryScreen()));
     testWidgets('البحث $tag', (t) async {
       await shot(t, 'search_$tag', dark, const SearchScreen(),
           after: (t) async {
