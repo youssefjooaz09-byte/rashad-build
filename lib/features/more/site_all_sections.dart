@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../theme/maab_theme.dart';
-import '../home/site_hero.dart';
 import 'site_page.dart';
 import 'site_sections_data.dart';
 
