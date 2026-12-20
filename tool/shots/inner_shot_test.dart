@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:basair/core/app_state.dart';
 import 'package:basair/data/egypt_reciters.dart';
+import 'package:basair/data/adhkar_repo.dart';
+import 'package:basair/data/content.dart';
 import 'package:basair/data/quran_repo.dart';
 import 'package:basair/data/reciters_repo.dart';
 import 'package:basair/data/site_daily.dart';
@@ -36,6 +38,11 @@ Future<void> _loadFonts() async {
     'Tajawal': ['assets/fonts/Tajawal-Regular.ttf', 'assets/fonts/Tajawal-Bold.ttf'],
     'Alexandria': ['assets/fonts/Alexandria-400.ttf', 'assets/fonts/Alexandria-700.ttf'],
     'ArefRuqaa': ['assets/fonts/ArefRuqaa-Regular.ttf'],
+    'PlexArabic': [
+      'assets/fonts/IBMPlexSansArabic-Regular.ttf',
+      'assets/fonts/IBMPlexSansArabic-Bold.ttf',
+    ],
+    'NotoNaskhArabic': ['assets/fonts/NotoNaskhArabic-Regular.ttf'],
   }.entries) {
     final l = FontLoader(e.key);
     for (final p in e.value) {
@@ -53,6 +60,8 @@ void main() {
     await RecitersRepo.i.load();
     await SiteDaily.i.load();
     await EgyptReciters.i.load();
+    await ContentRepo.i.load();
+    await AdhkarRepo.i.load();
     await _loadFonts();
     // path_provider مش موجود في بيئة الاختبار — نرجّع مسار مؤقت.
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -62,7 +71,8 @@ void main() {
     );
   });
 
-  Future<void> shot(WidgetTester t, String name, bool dark, Widget screen) async {
+  Future<void> shot(WidgetTester t, String name, bool dark, Widget screen,
+      {Future<void> Function(WidgetTester)? after}) async {
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3.0;
     addTearDown(t.view.reset);
@@ -79,6 +89,7 @@ void main() {
     ));
     await t.pump(const Duration(milliseconds: 700));
     await t.pump(const Duration(milliseconds: 700));
+    if (after != null) await after(t);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('inner/$name.png'));
   }
 
@@ -88,6 +99,13 @@ void main() {
     testWidgets('المكتبة $tag', (t) => shot(t, 'library_$tag', dark, const BooksScreen()));
     testWidgets('الأذكار $tag', (t) => shot(t, 'adhkar_$tag', dark, const AdhkarScreen()));
     testWidgets('الإعدادات $tag', (t) => shot(t, 'settings_$tag', dark, const SettingsScreen()));
-    testWidgets('البحث $tag', (t) => shot(t, 'search_$tag', dark, const SearchScreen()));
+    testWidgets('البحث $tag', (t) async {
+      await shot(t, 'search_$tag', dark, const SearchScreen(),
+          after: (t) async {
+        await t.enterText(find.byType(TextField).first, 'الصبر');
+        await t.pump(const Duration(milliseconds: 900));
+        await t.pump(const Duration(milliseconds: 900));
+      });
+    });
   }
 }
