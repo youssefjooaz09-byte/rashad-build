@@ -9,7 +9,7 @@ import 'core/app_state.dart';
 import 'core/reminders.dart';
 import 'core/tabs.dart';
 import 'core/updater.dart';
-import 'features/home/home_screen.dart';
+import 'features/home/home_v2.dart';
 import 'features/more/all_sections_screen.dart';
 import 'features/quran/reciters_screen.dart';
 import 'features/quran/quran_screen.dart';
@@ -130,7 +130,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   }
 
   static const _screens = <Widget>[
-    HomeScreen(),
+    HomeV2Screen(showNav: false),
     QuranScreen(),
     AdhkarScreen(),
     RecitersScreen(),

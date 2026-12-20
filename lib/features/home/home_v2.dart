@@ -27,7 +27,11 @@ import '../worship/prayer_screen.dart';
 /// كل الأرقام من بيانات التطبيق: المواقيت محسوبة من المدينة المختارة، والتاريخ
 /// الهجري من [HijriDate]، والآية من محتوى التطبيق نفسه.
 class HomeV2Screen extends StatefulWidget {
-  const HomeV2Screen({super.key});
+  const HomeV2Screen({super.key, this.showNav = true});
+
+  /// شريط التنقل السفلي جزء من الشاشة؛ في القشرة بيتقفل لأن القشرة عندها
+  /// شريطها، فمافيش شريطين فوق بعض.
+  final bool showNav;
 
   @override
   State<HomeV2Screen> createState() => _HomeV2ScreenState();
@@ -120,7 +124,9 @@ class _HomeV2ScreenState extends State<HomeV2Screen> {
           ),
         ],
       ),
-      bottomNavigationBar: _NavBar(
+      bottomNavigationBar: !widget.showNav
+          ? null
+          : _NavBar(
         p: p,
         onHome: () {},
         onQuran: () => _open(const QuranScreen()),
