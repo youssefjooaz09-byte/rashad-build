@@ -13,6 +13,10 @@ import 'package:basair/data/quran_repo.dart';
 import 'package:basair/data/reciters_repo.dart';
 import 'package:basair/data/site_daily.dart';
 import 'package:basair/features/content/search_screen.dart';
+import 'package:basair/features/hadith/hadith_screen.dart';
+import 'package:basair/features/more/all_sections_screen.dart';
+import 'package:basair/features/qisas/qisas_screen.dart';
+import 'package:basair/features/worship/prayer_screen.dart';
 import 'package:basair/features/library/library_screen.dart';
 import 'package:basair/features/quran/quran_screen.dart';
 import 'package:basair/features/settings/settings_screen.dart';
@@ -99,6 +103,9 @@ void main() {
     testWidgets('المكتبة $tag', (t) => shot(t, 'library_$tag', dark, const BooksScreen()));
     testWidgets('الأذكار $tag', (t) => shot(t, 'adhkar_$tag', dark, const AdhkarScreen()));
     testWidgets('الإعدادات $tag', (t) => shot(t, 'settings_$tag', dark, const SettingsScreen()));
+    testWidgets('الحديث $tag', (t) => shot(t, 'hadith_$tag', dark, const HadithScreen()));
+    testWidgets('المواقيت $tag', (t) => shot(t, 'salah_$tag', dark, const PrayerScreen()));
+    testWidgets('الأقسام $tag', (t) => shot(t, 'sections_$tag', dark, const AllSectionsScreen()));
     testWidgets('البحث $tag', (t) async {
       await shot(t, 'search_$tag', dark, const SearchScreen(),
           after: (t) async {
