@@ -16,7 +16,7 @@ import 'package:basair/theme/design.dart';
 Future<void> _loadFonts() async {
   final icons = FontLoader('MaterialIcons')
     ..addFont(Future.value(ByteData.sublistView(File(
-      '/home/sandbox/sdk/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      '/home/sandbox/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     ).readAsBytesSync())));
   await icons.load();
   for (final e in <String, List<String>>{

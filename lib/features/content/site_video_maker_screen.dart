@@ -116,25 +116,98 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
 
   /// كل قارئ في التطبيق عنده ملف فعلي للسورة المختارة — غيره مش بيتعرض.
   /// (كده مفيش اختيار بينتج فيديو صامت من غير ما المستخدم يعرف.)
-  /// شروط إعادة الاستخدام: مصادر mp3quran هي اللي ترخيصها بيسمح بإعادة
-  /// الاستخدام، فهي وحدها المتاحة للتصدير. أي مصدر تاني (أرشيف الإنترنت،
-  /// way2quran) لسه مش متحقَّق من شروطه، فمش بيدخل قائمة التصدير — مع إن
-  /// سماعه في التطبيق زي ما هو.
+  /// شروط إعادة الاستخدام: مصادر mp3quran ترخيصها بيسمح بإعادة الاستخدام،
+  /// وعناصر archive.org اللي عليها ترخيص معلن. الباقي (٨٧٢ عنصر من ٨٨٠
+  /// في المدرسة المصرية مالهمش ترخيص معلن) بيفضل سماعه في التطبيق زي ما هو،
+  /// لكنه مش بيدخل قائمة التصدير.
+  static const Set<String> _licensedArchiveItems = <String>{
+    '20230913_20230913_0208', // عبد الباسط عبد الصمد — Public Domain Mark
+    '20230915_20230915_1734', // عبد الفتاح الشعشاعي — Public Domain Mark
+    '20230915_20230915_1740', // محمود علي شميس — Public Domain Mark
+    '20240312_20240312_0306', // محمد عبد الوهاب الطنطاوي — Public Domain Mark
+    '2025-09-26_20250926', // محمد الهلباوي — CC BY-ND 4.0
+    'Tilawat-Sheikh-Abdul-Azim-Zaher-From-Egypt-Radio-Studio-Part2', // زاهر — CC BY-NC-ND 4.0
+    'Tilawat-Sheikh-Ahmed-Suleiman-Al-Saadani-From-Egypt-Radio-Studio-Part2', // السعدني — CC BY-NC-ND 4.0
+    'httpsarchive.orgdetailsahmed_shaker638_20250226', // أحمد نعينع — Public Domain Mark
+  };
+
   static bool _exportable(String url) {
-    final host = Uri.tryParse(url)?.host ?? '';
-    return host.endsWith('mp3quran.net');
+    final uri = Uri.tryParse(url);
+    if (uri == null) return false;
+    if (uri.host.endsWith('mp3quran.net')) return true;
+    if (uri.host.endsWith('archive.org')) {
+      final seg = uri.pathSegments;
+      return seg.length >= 2 &&
+          seg[0] == 'download' &&
+          _licensedArchiveItems.contains(seg[1]);
+    }
+    return false;
   }
 
-  List<(String, String)> get _audioSources {
+  /// اسم السورة من غير تشكيل ولا همزات، وبنفس الحروف اللي بتتكتب بيها.
+  static String _bare(String s) => s
+      .replaceAll(RegExp(r'[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]'), '')
+      .replaceAll(RegExp('[أإآ]'), 'ا')
+      .replaceAll('ى', 'ي')
+      .replaceAll('ة', 'ه');
+
+  /// رقم السورة اللي العنوان بيسمّيها بصيغة «سورة كذا». لو العنوان سمّى
+  /// أكتر من سورة (تسجيل مجمّع زي «سورة المائدة … وما تيسر من سورة البقرة»)
+  /// بيرجع ٠، فالتسجيلات المجمّعة مش بتدخل التصدير.
+  static int _titleSurah(String title) {
+    final cached = _titleSurahCache[title];
+    if (cached != null) return cached;
+    final b = _bare(title);
+    var found = 0;
+    for (var i = 0; i < EgyptTrack.surahList.length; i++) {
+      final words = _bare(EgyptTrack.surahList[i])
+          .split(RegExp(r'\s+'))
+          .map(RegExp.escape)
+          .join(r'\s+');
+      final re =
+          RegExp('(?:^|[^\\u0621-\\u064A]|و)سوره\\s+$words(?:[^\\u0621-\\u064A]|\$)');
+      if (!re.hasMatch(b)) continue;
+      if (found != 0 && found != i + 1) {
+        _titleSurahCache[title] = 0;
+        return 0;
+      }
+      found = i + 1;
+    }
+    _titleSurahCache[title] = found;
+    return found;
+  }
+
+  static final Map<String, int> _titleSurahCache = <String, int>{};
+
+  /// (المصادر، عدد تلاوات mp3quran، عدد تلاوات المدرسة المصرية المرخّصة)
+  (List<(String, String)>, int, int) _audioSources() {
     final out = <(String, String)>[];
+    var mp3 = 0;
+    var eg = 0;
     for (final r in RecitersRepo.i.list) {
       if (!r.streamable || !r.hasSurah(_surah)) continue;
       final url = r.urlFor(_surah);
       if (!_exportable(url)) continue;
       final label = r.riwaya.isEmpty ? r.name : '${r.name} — ${r.riwaya}';
       out.add((label, url));
+      mp3++;
     }
-    return out;
+    for (final r in EgyptReciters.i.list) {
+      for (final t in r.tracks) {
+        if (t.surahNo != _surah || t.partial) continue;
+        // لازم العنوان كمان يسمّي السورة نفسها: عناوين الأرشيف مليانة
+        // تسجيلات مجمّعة وأسماء علماء زي «محمد» و«يونس» اللي هي أسماء سور،
+        // فالاتنين لازم يتفقوا قبل ما المصدر يدخل التصدير.
+        if (_titleSurah(t.title) != _surah) continue;
+        if (!_exportable(t.url)) continue;
+        final label = t.details.isEmpty
+            ? '${r.name} — ${t.title}'
+            : '${r.name} — ${t.details}';
+        out.add((label, t.url));
+        eg++;
+      }
+    }
+    return (out, mp3, eg);
   }
 
   String get _body {
@@ -543,7 +616,7 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
   }
 
   Widget _audioSection(MaabPalette p) {
-    final sources = _audioSources;
+    final (sources, mp3Count, egCount) = _audioSources();
     final labels = <String>['— بدون صوت (صامت) —', for (final s in sources) s.$1];
     if (!labels.contains(_audioLabel)) {
       _audioLabel = labels.first;
@@ -573,7 +646,8 @@ class _SiteVideoMakerScreenState extends State<SiteVideoMakerScreen> {
           sources.isEmpty
               ? 'مفيش مصدر متاح للتصدير للسورة دي.'
               : '${ar(sources.length)} مصدرًا متاحًا للتصدير لسورة '
-                  '${QuranRepo.i.surah(_surah).name} (تلاوات mp3quran)',
+                  '${QuranRepo.i.surah(_surah).name}'
+                  '${egCount == 0 ? ' (تلاوات mp3quran)' : ' (mp3quran ${ar(mp3Count)} · المدرسة المصرية ${ar(egCount)})'}',
           textAlign: TextAlign.right,
           style: TextStyle(fontSize: 11, color: p.muted),
         ),
