@@ -329,7 +329,7 @@ class _DateCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Symbols.calendar_month, size: 22, color: MaabColors.copper),
+            Icon(Symbols.calendar_month, size: 22, color: p.muted),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -386,8 +386,14 @@ class _NextPrayerCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(18),
+  Widget build(BuildContext context) => Container(
+        // لون أساسي كحلي تحت الصورة: لو الصورة اتأخّرت أو فشلت يفضل الكارت
+        // غامق والنص الفاتح يتقرأ (وبيخلي اختبار التباين يشوف الخلفية الحقيقية).
+        decoration: BoxDecoration(
+          color: MaabColors.green900,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: Stack(
           children: [
             Positioned.fill(
@@ -496,11 +502,11 @@ class _SectionTitle extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: MaabFonts.ui,
                     fontSize: 12.5,
-                    color: MaabColors.copper,
+                    color: p.muted,
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(Symbols.arrow_back, size: 16, color: MaabColors.copper),
+                Icon(Symbols.arrow_forward, size: 16, color: p.muted),
               ],
             ),
           ),
@@ -585,7 +591,12 @@ class _DailyCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: p.border),
             ),
-            child: Column(
+            // الكارت ممكن يضيق مع تكبير خط النظام؛ FittedBox بيمنع أي تجاوز
+            // (كان فيه تجاوز ٠٫٠٣ بكسل في اختبار الصفحة الرئيسية).
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -612,6 +623,7 @@ class _DailyCard extends StatelessWidget {
                   ),
                 ),
               ],
+              ),
             ),
           ),
         ),
@@ -672,7 +684,7 @@ class _AyahCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: MaabFonts.ui,
                     fontSize: 11.5,
-                    color: MaabColors.copper,
+                    color: p.muted,
                   ),
                 ),
               ],

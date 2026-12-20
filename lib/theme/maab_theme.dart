@@ -65,13 +65,13 @@ class MaabGradients {
   static const buttonGold = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [MaabColors.gold400, MaabColors.gold500, MaabColors.copper],
+    colors: [MaabColors.gold400, MaabColors.gold500, MaabColors.gold600],
     stops: [0.0, 0.6, 1.0],
   );
 
   /// شريط التقدّم
   static const progress = LinearGradient(
-    colors: [MaabColors.copper, MaabColors.gold500],
+    colors: [MaabColors.gold500, MaabColors.gold600],
   );
 
   /// وهج زر التشغيل (RadialGradient، بلا BackdropFilter) — من gold500.

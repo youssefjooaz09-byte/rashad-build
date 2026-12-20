@@ -130,7 +130,7 @@ void main() {
     ));
     await tester.tap(find.text('افتح'));
     await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('نزّل'));
+    await tester.tap(find.textContaining('تحديث الآن'));
     await tester.pumpAndSettle();
     expect(launcher.calls, 1);
     expect(find.textContaining('مقدرناش نفتح رابط التحميل'), findsOneWidget);
@@ -161,7 +161,7 @@ void main() {
     ));
     await tester.tap(find.text('افتح'));
     await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('نزّل'));
+    await tester.tap(find.textContaining('تحديث الآن'));
     await tester.pumpAndSettle();
     expect(launcher.calls, 1);
     expect(launcher.lastUrl, 'https://example.invalid/app.apk');

@@ -133,7 +133,7 @@ class _ImamRow extends StatelessWidget {
             child: Row(
               children: [
                 Icon(Icons.person_outline_rounded,
-                    size: 22, color: MaabColors.copper),
+                    size: 22, color: p.muted),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -160,7 +160,7 @@ class _ImamRow extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.chevron_left_rounded, size: 20, color: p.muted),
+                Icon(Icons.chevron_right_rounded, size: 20, color: p.muted),
               ],
             ),
           ),
@@ -256,7 +256,7 @@ class ImamSurahsScreen extends StatelessWidget {
                       ),
                     ),
                     Icon(Icons.play_circle_outline_rounded,
-                        size: 22, color: MaabColors.copper),
+                        size: 22, color: p.muted),
                   ],
                 ),
               ),

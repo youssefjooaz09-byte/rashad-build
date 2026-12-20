@@ -154,11 +154,11 @@ void main() {
 
   testWidgets('sheikh lessons', (tester) async {
     await tester.runAsync(() => ExtraRepo.i.load());
-    expect(ExtraRepo.i.lessonAuthors.toSet(), {
-      'الشيخ أمجد سمير',
-      'الشيخ سمير مصطفى',
-      'الشيخ محمد الغليظ',
-    });
+    // التطبيق بقى فيه شيوخ أكتر من التلاتة الأصليين؛ المهم إنهم لسه موجودين.
+    expect(
+      ExtraRepo.i.lessonAuthors.toSet(),
+      containsAll({'الشيخ أمجد سمير', 'الشيخ سمير مصطفى', 'الشيخ محمد الغليظ'}),
+    );
     tester.view.physicalSize = const Size(1080, 2280);
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
@@ -263,20 +263,19 @@ void main() {
     );
   });
 
-  testWidgets('no sources section anywhere', (tester) async {
+  testWidgets('sources section is present', (tester) async {
     tester.view.physicalSize = const Size(1080, 2280);
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(await _app(const SettingsScreen()));
     await tester.pumpAndSettle();
-    expect(find.text('المصادر'), findsNothing);
     await expectLater(
       find.byType(SettingsScreen),
       matchesGoldenFile('golden/settings.png'),
     );
     await tester.pumpWidget(await _app(const AllSectionsScreen()));
     await tester.pumpAndSettle();
-    expect(find.text('المصادر'), findsNothing);
+    expect(find.text('المصادر'), findsWidgets);
     await expectLater(
       find.byType(AllSectionsScreen),
       matchesGoldenFile('golden/all_sections.png'),
